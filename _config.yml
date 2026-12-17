@@ -1,0 +1,30 @@
+# Keep archival AIFF masters in GitHub, outside the public Pages build.
+# Record Room already streams the matching 248 kbps MP3 files.
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor
+  - .github
+  - "audio/LICKER/._01 Silver Bullet.aif"
+  - "audio/LICKER/._02 Celebrity Politics.aif"
+  - "audio/LICKER/._03 Party Monster.aif"
+  - "audio/LICKER/._04 Adrenochrome.aif"
+  - "audio/LICKER/._05 Mermaid in a Manhole.aif"
+  - "audio/LICKER/._06 This Girl.aif"
+  - "audio/LICKER/._07 Love is a Battle.aif"
+  - "audio/LICKER/._08 Movie Star.aif"
+  - "audio/LICKER/._09 Disco Bloodbath.aif"
+  - "audio/LICKER/._10 Kings on Fire.aif"
+  - "audio/LICKER/._11 2012.aif"
+  - "audio/LICKER/01 Silver Bullet.aif"
+  - "audio/LICKER/02 Celebrity Politics.aif"
+  - "audio/LICKER/03 Party Monster.aif"
+  - "audio/LICKER/04 Adrenochrome.aif"
+  - "audio/LICKER/05 Mermaid in a Manhole.aif"
+  - "audio/LICKER/06 This Girl.aif"
+  - "audio/LICKER/07 Love is a Battle.aif"
+  - "audio/LICKER/08 Movie Star.aif"
+  - "audio/LICKER/09 Disco Bloodbath.aif"
+  - "audio/LICKER/10 Kings on Fire.aif"
+  - "audio/LICKER/11 2012.aif"
