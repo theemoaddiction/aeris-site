@@ -1,0 +1,81 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Hiro’s • We’ll Wait • Aeris Mandrake</title>
+<style>body{margin:0;background:#141124;color:ivory;font:11px monospace;letter-spacing:2px}canvas,body:after{position:fixed;inset:0;touch-action:none}body:after{content:'';background:radial-gradient(ellipse,transparent 45%,#10051d38);pointer-events:none}footer,header{position:fixed;z-index:2;left:0;right:0;padding:3vw;display:flex;align-items:center;gap:16px;text-shadow:0 1px 5px black}header{background:linear-gradient(#13082588,transparent)}footer{bottom:0;background:linear-gradient(transparent,#08091eef)}button{color:#291528;background:#fff1d5;border:none;padding:14px;font:inherit;letter-spacing:1px;cursor:pointer}input{flex:1;min-width:30px;accent-color:#fcd3ac}span{margin-left:auto}@media(max-width:580px){body{font-size:9px;letter-spacing:1px}footer{padding-bottom:24px}}header,footer{transition:opacity .4s}body.play header,body.play footer{opacity:0}body.play footer:hover{opacity:1}body.desk footer{opacity:1}button{cursor:pointer}</style>
+<style>
+header,footer{padding:clamp(12px,2.7vw,42px);gap:10px}
+button,select{background:#ffecca;color:#131f35;border-radius:2px;padding:12px;font:inherit;letter-spacing:1px;cursor:pointer;border:0}
+button:hover,button:focus-visible{background:#bc2125;color:white}
+#stock,#explore,#guide{color:#ffecca;border:1px solid #ffecca;background:#0b1931aa}
+#stock:hover,#guide:hover,#explore:hover{background:#a71927}
+.visiting footer,.visiting header{opacity:1!important}
+.walk{display:none;touch-action:none;user-select:none}.visiting .walk{display:block}.visiting #tip{display:none}
+dialog{width:min(580px,84vw);background:#fff0cf;color:#182039;border:0;padding:0;max-height:86vh;letter-spacing:0}
+dialog::backdrop{background:#081329df}
+article{padding:24px}h1{font:italic bold 44px Georgia;margin:0}p{font:17px/1.35 Georgia}
+dialog button{padding-inline:4px;min-width:0;font-size:clamp(8px,2vw,11px);letter-spacing:.7px;background:#b61b27;color:white}
+#prints{aspect-ratio:1;background:url(assets/winter.jpg) center/cover;cursor:zoom-in}
+@media(max-width:760px){footer{flex-wrap:wrap}input{order:-1;flex-basis:100%}#tip,header span{display:none}button,select{padding:10px 7px}header{font-size:9px}header b{margin-right:auto}footer{gap:5px}}
+</style>
+<style>
+#task{position:fixed;z-index:3;left:50%;transform:translateX(-50%);bottom:clamp(96px,10vw,155px);display:flex;align-items:center;max-width:92vw;width:max-content;background:#13182af2;color:#ffeac4;box-shadow:0 4px 24px #0d0a1933}
+#note{line-height:1.45;letter-spacing:.6px;padding:11px 14px;font-size:13px}
+#act{background:#ab1524;color:#fff3d7;align-self:stretch;white-space:nowrap}
+@media(max-width:760px){#task{bottom:116px}#note{font-size:11px}footer{padding-bottom:calc(12px + env(safe-area-inset-bottom))}}
+</style>
+<aside id="task"><span id="note" role="status" hidden></span><button id="act" hidden></button></aside>
+<style>
+#liftPanel{position:fixed;z-index:4;bottom:clamp(102px,10vw,166px);left:50%;transform:translateX(-50%);padding:6px;background:#112333eb;border:1px solid #e6b467;width:max-content}
+#liftPanel button{background:#ae2832;color:ivory}
+#liftPanel button:disabled{background:#65554c}
+@media(max-width:760px){#liftPanel{bottom:130px}}
+</style>
+<div id="liftPanel" hidden><select id="callCar" aria-label="Lift destination"><option value="0">1 · Fragrance</option><option value="1">2 · Home</option><option value="2">3 · Children</option><option value="3">4 · Electronics</option><option value="4">5 · Seasonal</option></select> <button id="exitCar">STEP OUT</button></div>
+<style>header .mall-exit{color:#fff1d5;text-underline-offset:3px;white-space:nowrap;letter-spacing:1px}body.play header:focus-within{opacity:1}@media(max-width:640px){header{flex-wrap:wrap}header b{order:4;flex-basis:100%}header .mall-exit{margin-right:auto}}</style>
+<header><a class="mall-exit" href="../interloper/#after-hours">← MALL</a><b>AERIS MANDRAKE · SUPER HIRO</b><span>DEC 24 &nbsp; 1997</span><button id="stock" aria-pressed="true" title="Switch between tape and clean picture">TAPE</button><button id="guide">CATALOG</button></header>
+<dialog id="catalog"><div style="display:flex;flex-wrap:wrap;background:#20182b"><button style="flex:1" id="holiday">HOLIDAY</button><button style="flex:1" id="gifts">GIFTS</button><button style="flex:1" id="midnight">MIDNIGHT</button><button style="flex:1" id="sitting">STUDIO</button><button style="flex:1" id="lateBook">LATE</button><button style="flex:1" id="records">RECORDS</button></div><div id="prints" title="Select an ad to enlarge"></div><article>
+<small>HIRO’S &nbsp; / &nbsp; HOLIDAY BOOK NO. 43</small>
+<h1>We’ll wait.</h1>
+<p>In 1955, a snowstorm stranded eleven customers at our original State Street store. Mrs. Hiro kept the lights on until the last car left the lot.</p>
+<p>In 1962 we hired Pip to count the cars. You may remember him from the Christmas wrapping paper. He still works the late shift.</p>
+<p>This year, try Noël by Verglas, available exclusively at Hiro’s. Complimentary gift wrapping on all five floors.</p>
+<p>Choose Explore and select Grand Atrium. Pick a floor to ride the observation lift, then choose Step Out to enter the department. Walk into Channel 97 in Electronics to enter the ten connected galleries. Pass Toys, then turn right at Lost &amp; Found to ring the bell. Gate 97 leads up to Seasonal. Drag to look around. Hold the arrow buttons or W and S to move along an aisle. A and D sidestep. Ring at Service to help Pip close up. Press E for the next stop. Film resumes the camera at the current point in the song.</p>
+<p><a style="color:#842335" target="_blank" rel="noopener" href="credits.html">Photography credits</a></p><button id="closeGuide">RETURN TO STORE</button></article></dialog>
+<style>
+#bar{height:32px;cursor:pointer;touch-action:none;min-width:68px}
+#elapsed{letter-spacing:0;font-variant-numeric:tabular-nums}
+body.play footer:has(:focus-visible),body.play footer:has(#bar:active){opacity:1}
+#skipAhead{padding:10px 8px;border:1px solid #ffecca;color:#ffecca;background:#121831b0}
+@media(max-width:760px){#elapsed{order:-2}#bar{flex:1 1 calc(100% - 65px)}#skipAhead{padding:9px 5px}}
+</style><footer><button id="go">ENTER HIRO’S</button><button id="explore">EXPLORE</button>
+<select hidden id="directory" aria-label="Department"><option value="0">Parking</option><option value="9">Grand Atrium</option><option value="1">Fragrance</option><option value="2">Electronics</option><option value="3">Home</option><option value="4">Service</option><option value="5">Children</option><option value="6">Seasonal</option><option value="10">Records</option><option value="11">Photography</option><option value="12">Toys</option><option value="17">Sleep Trial</option><option value="18">Lost &amp; Found</option><option value="19">Pip Club</option><option value="13">Food Court</option><option value="14">Appliances</option><option value="15">Bridal</option><option value="16">Travel</option><option value="7">Orbit</option><option value="8">After hours</option></select>
+<button class="walk" value="-1" aria-label="Back">↓</button><button class="walk" value="1" aria-label="Forward">↑</button>
+<output id="elapsed" for="bar">0:00</output><input id="bar" type=range min=0 max=235.5 step=.01 value=0 aria-label="Film position"><button id="skipAhead" aria-label="Skip forward ten seconds">+10s</button><button id="bell" hidden>RING</button><label id="tip">DRAG TO LOOK</label></footer>
+<script>
+const booklet=document.querySelector('dialog'),ads=document.querySelector('#prints')
+document.querySelector('#guide').onclick=()=>booklet.showModal()
+document.querySelector('#closeGuide').onclick=()=>booklet.close()
+const editions=[['holiday','winter',2,2],['gifts','giftbook',3,3],['midnight','midnight',4,4],['sitting','portraits',3,2],['lateBook','late',6,4],['records','sleeves',3,3]]
+let current=0
+function page(i){
+ current=i
+ const [id,name,n,m]=editions[i]
+ ads.title=id==='records'?'Select a Sodalite Media sleeve to enlarge':'Select an ad to enlarge'
+ ads.style.aspectRatio=n+'/'+m
+ ads.style.background='url(assets/'+name+'.jpg'+(id==='records'?'':'?v=2')+') center / 100% 100% no-repeat'
+ ads.style.cursor='zoom-in'
+ editions.forEach(([button],j)=>{
+ const tab=document.getElementById(button)
+ tab.style.background=j===i?'#b61b27':'#15203a'
+ tab.setAttribute('aria-pressed',j===i)
+ })
+}
+editions.forEach(([id],i)=>document.getElementById(id).onclick=()=>page(i))
+page(0)
+ads.onclick=e=>{
+ if(ads.style.cursor==='zoom-out'){page(current);return}
+ const [id,name,n,m]=editions[current]
+ const cell=(f,k)=>Math.min(k-1,Math.floor(f*k))*100/(k-1)+'%'
+ const pos=cell(e.offsetX/ads.clientWidth,n)+' '+cell(e.offsetY/ads.clientHeight,m)
+ ads.style.aspectRatio='1';ads.style.backgroundSize=n*100+'% '+m*100+'%';ads.style.backgroundPosition=pos;ads.style.cursor='zoom-out'
+}
+</script>
+<script defer src="../interloper/after-hours.js" data-door="super-hiro"></script><audio id="song" preload="auto" data-file="assets/super-hiro.mp3"></audio><script src="store.js?v=midnight1"></script>

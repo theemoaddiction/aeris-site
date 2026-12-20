@@ -1,0 +1,650 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+  <script defer src="https://cloud.umami.is/script.js" data-website-id="b2515cd4-603c-48f1-873d-98b10e5ff5d2"></script>
+  <script defer src="analytics.js"></script>
+  <title>AERIS MANDRAKE // THE RECORD ROOM IS OPEN</title>
+  <meta name="description" content="The Record Room is open. Explore decades of recordings from Aeris Mandrake, LICKER, and Jet-Set Stereo. New single OH1GOD is out now.">
+  <link rel="canonical" href="https://myliminalreality.com/">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="THE RECORD ROOM IS OPEN // AERIS MANDRAKE">
+<meta property="og:description" content="Explore the Record Room. New single OH1GOD is out now.">
+<meta property="og:image" content="https://myliminalreality.com/records/assets/anthology.jpg">
+<meta property="og:url" content="https://myliminalreality.com/">
+<meta property="og:site_name" content="Aeris Mandrake">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="THE RECORD ROOM IS OPEN // AERIS MANDRAKE">
+<meta name="twitter:description" content="Explore the Record Room. New single OH1GOD is out now.">
+<meta name="twitter:image" content="https://myliminalreality.com/records/assets/anthology.jpg">
+  <link rel="stylesheet" href="style.css?v=20261106-home-perf">
+  <script>
+    (() => {
+      const key = 'aeris-home-assignment-v2';
+      const oldKey = 'aeris-home-variant-v1';
+      const moldKey = 'aeris-mold-roll-v1';
+      const params = new URLSearchParams(location.search);
+      let variant = localStorage.getItem(key);
+      if (!variant) {
+        const previous = localStorage.getItem(oldKey);
+        if (previous === 'paper' || previous === 'standard') variant = previous;
+        else variant = Math.random() < 0.1 ? 'paper' : 'standard';
+        localStorage.setItem(key, variant);
+      }
+      if (params.has('mold')) {
+        variant = 'mold';
+        sessionStorage.setItem(moldKey, 'shown');
+        params.delete('mold');
+        const query = params.toString();
+        history.replaceState(null, '', `${location.pathname}${query ? `?${query}` : ''}${location.hash}`);
+      } else if (!sessionStorage.getItem(moldKey)) {
+        const showMold = Math.random() < 0.01;
+        sessionStorage.setItem(moldKey, showMold ? 'shown' : 'missed');
+        if (showMold) variant = 'mold';
+      }
+      if (params.has('paper')) variant = 'paper';
+      if (params.has('standard')) variant = 'standard';
+      document.documentElement.dataset.homeVariant = variant;
+      if (variant === 'mold') {
+        document.title = 'Residential Mold Assessment | Northern Illinois';
+        const icon = document.querySelector('link[rel="icon"]');
+        if (icon) icon.href = "data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' fill='%2331483b'/><path d='M12 31 32 14l20 17v21H12z' fill='%23f4f4f1'/><rect x='27' y='36' width='10' height='16' fill='%2331483b'/></svg>";
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="descent/descent.css?v=20261116-fx-pacing-80">
+  <link rel="stylesheet" href="descent/mirror.css?v=1">
+<style>.anomaly-apothecary--featured{outline:2px solid #c9b88d;outline-offset:4px}.anomaly-apothecary--featured .anomaly-record{background:linear-gradient(135deg,#1e3d32,#18251e);color:#f2e7c7}.anomaly-apothecary--featured .anomaly-type{color:#d9b977}.anomaly-apothecary--featured .anomaly-open{color:#e8d6a6}</style>
+<style>
+.anomaly-mirrors{outline:1px solid #ff806d}.anomaly-hiro{outline:1px solid #f8dfa1}</style>
+  <link rel="stylesheet" href="interloper/after-hours.css">
+  <script defer src="interloper/after-hours.js"></script>
+</head>
+
+<body>
+  <main class="mold-site">
+    <header class="mold-header">
+      <div class="mold-header__inner">
+        <div>
+          <p class="mold-kicker">RESIDENTIAL ENVIRONMENTAL SERVICES</p>
+          <h1>SCHRENK RESIDENTIAL<br>MOLD ASSESSMENT</h1>
+        </div>
+        <p class="mold-header__service">Serving rural Northern Illinois and adjacent communities<br>Monday–Friday, 8:00 a.m.–4:30 p.m.</p>
+      </div>
+    </header>
+
+    <section class="mold-intro">
+      <div class="mold-intro__copy">
+        <p class="mold-eyebrow">PROPERTY MOISTURE AND MOLD EVALUATION</p>
+        <h2>Residential assessment without unnecessary disruption.</h2>
+        <p>Schrenk Residential Mold Assessment is a family-operated rural property service. We provide visual moisture evaluations and non-invasive residential mold assessments for homeowners, landlords, and property managers throughout Northern Illinois.</p>
+        <p>Each visit documents visible conditions, likely moisture sources, affected building materials, and recommended next steps. Laboratory sampling can be coordinated when appropriate.</p>
+      </div>
+      <figure class="mold-family-photo">
+        <img src="assets/schrenk-family-darlene-bernard-wedding.jpg" alt="Schrenk family group portrait at Darlene and Bernard's wedding" loading="lazy" width="1536" height="1536" decoding="async">
+        <figcaption>Schrenk Family Photo<br>(Darlene &amp; Bernard's Wedding)</figcaption>
+      </figure>
+      <aside class="mold-notice">
+        <strong>PLEASE NOTE</strong>
+        <p>This office does not provide emergency water extraction, structural repairs, or mold remediation services.</p>
+        <p>Active flooding and sewage events should be directed to an emergency restoration provider.</p>
+      </aside>
+    </section>
+
+    <section class="mold-services">
+      <h2>Assessment services</h2>
+      <div class="mold-service-grid">
+        <article><span>01</span><h3>Visual assessment</h3><p>Inspection of accessible interior areas for visible fungal growth, staining, condensation, and material deterioration.</p></article>
+        <article><span>02</span><h3>Moisture screening</h3><p>Non-destructive screening of walls, ceilings, floors, and other accessible materials where moisture intrusion is suspected.</p></article>
+        <article><span>03</span><h3>Sampling coordination</h3><p>Surface or air sampling when site conditions and the purpose of the assessment indicate that laboratory analysis may be useful.</p></article>
+        <article><span>04</span><h3>Written findings</h3><p>A concise written summary of observed conditions, probable contributing factors, and practical recommendations.</p></article>
+      </div>
+    </section>
+
+    <section class="mold-properties">
+      <div class="mold-properties__heading">
+        <p class="mold-eyebrow">PROPERTIES WE ASSESS</p>
+        <h2>Every building presents different conditions.</h2>
+        <p>Assessment scope varies with the age, construction, occupancy, and accessibility of the property.</p>
+      </div>
+      <div class="mold-properties__grid">
+        <figure>
+          <img src="assets/mold-documentation-room-01.jpg" alt="Vacant open-plan interior with fluorescent ceiling lights, blue-gray carpet, and support columns" loading="lazy" width="1536" height="1024" decoding="async">
+          <figcaption>Large and converted-use interiors</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/mold-documentation-room-02.jpg" alt="Vacant room with worn carpet, damaged ceiling tiles, and sunlight entering through a window" loading="lazy" width="1254" height="1254" decoding="async">
+          <figcaption>Vacant and seasonally occupied properties</figcaption>
+        </figure>
+        <figure>
+          <img src="assets/mold-documentation-room-03.jpg" alt="Older vacant interior with a curtained window, utility panel, dividing wall, and staircase" loading="lazy" width="1254" height="1254" decoding="async">
+          <figcaption>Lower levels, stairwells, and enclosed spaces</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="mold-process">
+      <h2>What to expect</h2>
+      <ol>
+        <li><strong>Submit the property information below.</strong><span>Describe the affected area and observed condition without including the property address.</span></li>
+        <li><strong>We review the request.</strong><span>Requests are generally reviewed within one business day. Additional information may be requested before scheduling.</span></li>
+        <li><strong>An on-site visit is scheduled.</strong><span>Most residential assessments require approximately 45–90 minutes, depending on the property and scope.</span></li>
+        <li><strong>Findings are delivered.</strong><span>Written findings are ordinarily provided within two business days following the assessment.</span></li>
+      </ol>
+    </section>
+
+    <section class="mold-request" id="assessment-request">
+      <div class="mold-request__heading">
+        <p class="mold-eyebrow">SERVICE REQUEST</p>
+        <h2>Request a residential assessment</h2>
+        <p>Submission of this form does not confirm an appointment. Provide a general description only. Do not include a property address, medical information, or other sensitive personal information.</p>
+      </div>
+      <form class="mold-form" action="https://formsubmit.co/theemoaddiction@yahoo.com" method="POST">
+        <input type="hidden" name="_subject" value="New Residential Mold Assessment Request">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_next" value="https://myliminalreality.com/?mold=1&amp;submitted=1">
+        <input class="mold-honey" type="text" name="_honey" tabindex="-1" autocomplete="off">
+        <label class="mold-form__wide">Email address<input type="email" name="Email address" autocomplete="email" required></label>
+        <label class="mold-form__wide">General description of observed condition<textarea name="General description" rows="6" placeholder="Do not include the property address or sensitive personal information." required></textarea></label>
+        <div class="mold-form__submit mold-form__wide">
+          <button type="submit">SUBMIT ASSESSMENT REQUEST</button>
+          <p>Information submitted through this form is used only to evaluate and respond to the service request.</p>
+        </div>
+      </form>
+      <div class="mold-confirmation" hidden>
+        <strong>REQUEST RECEIVED</strong>
+        <p>Your information has been submitted for review. If the property is within the service area and the requested scope is appropriate, you will be contacted regarding availability.</p>
+      </div>
+    </section>
+
+    <footer class="mold-footer">
+      <strong>SCHRENK RESIDENTIAL MOLD ASSESSMENT</strong>
+      <p>Residential visual assessment and moisture screening services. Northern Illinois.</p>
+      <p>Not an emergency response or remediation contractor.</p>
+    </footer>
+  </main>
+
+  <section class="paper-home" aria-label="A misplaced Aeris Mandrake homepage">
+    <div class="paper-home__grain" aria-hidden="true"></div>
+    <span class="paper-home__asterisk paper-home__asterisk--one" aria-hidden="true">✳</span>
+    <span class="paper-home__asterisk paper-home__asterisk--two" aria-hidden="true">✳</span>
+    <span class="paper-home__asterisk paper-home__asterisk--three" aria-hidden="true">✳</span>
+    <div class="paper-home__title">
+      <span>Aeris Mandrake</span><strong>record room</strong>
+      <small>nothing makes sense<br>on purpose.</small>
+    </div>
+    <button class="paper-home__door" type="button" data-paper-jump="#stream" aria-label="Open the door and continue into the website">
+      <span class="paper-home__doorframe" aria-hidden="true"><span class="paper-home__door-panel"></span><span class="paper-home__sky"><i></i><b></b><em></em></span></span>
+      <span class="paper-home__door-label">come in, i guess</span>
+    </button>
+    <div class="paper-home__furniture" aria-hidden="true"><span class="paper-home__chair"></span><span class="paper-home__table"><i></i></span><span class="paper-home__flower">⌇</span></div>
+    <button class="paper-home__note" type="button" data-paper-jump="#anomalies">
+      <span>many records<br>0 answers<br>infinite detours</span>
+      <strong>look where<br>you shouldn't →</strong>
+    </button>
+    <a class="paper-home__plug" href="https://open.spotify.com/artist/5r0SY4RXPBuZCKy9KeLPWX" target="_blank" rel="noopener" aria-label="Listen to Aeris Mandrake">
+      <span class="paper-home__cord" aria-hidden="true"></span><span class="paper-home__jack" aria-hidden="true"></span><strong>listen somewhere else</strong>
+    </a>
+    <p class="paper-home__whisper">you don't have to understand.<br>just keep going.</p>
+  </section>
+
+  <div class="starfield"></div>
+
+  <div class="floaties">
+    <span>👁️</span>
+    <span>💾</span>
+    <span>🛒</span>
+    <span>🧠</span>
+  </div>
+
+  <button class="pixel-raven" type="button" aria-label="Catch the raven" hidden>
+    <span class="pixel-raven__bird" aria-hidden="true"><span class="pixel-raven__wing pixel-raven__wing--top"></span><span class="pixel-raven__body"></span><span class="pixel-raven__wing pixel-raven__wing--bottom"></span></span>
+  </button>
+  <div class="raven-catch" role="dialog" aria-modal="true" aria-labelledby="raven-catch-title" hidden>
+    <div class="raven-catch__noise" aria-hidden="true"></div>
+    <div class="raven-catch__window">
+      <button class="raven-catch__close" type="button" aria-label="Close">×</button>
+      <p class="raven-catch__eyebrow">CORVID SIGNAL RECOVERED</p>
+      <h2 id="raven-catch-title">YOU CAUGHT ONE.</h2>
+      <p class="raven-catch__flavor">It was carrying a different memory.</p>
+      <p class="raven-catch__behavior"></p>
+      <p class="raven-catch__count">RAVENS CAUGHT: <strong>0/7</strong></p>
+      <p class="raven-catch__track"></p>
+      <audio class="raven-catch__audio" controls preload="metadata"></audio>
+    </div>
+  </div>
+
+  <div class="topbar">
+    <a href="#home">HOME</a>
+    <a href="#stream">NEW SINGLE</a>
+    <a href="records/">RECORD ROOM</a>
+    <a href="#prophecy">MEET AERIS</a>
+    <a href="#anomalies">ANOMALIES</a>
+    <a href="#contact">CONTACT</a>
+  </div>
+
+  <aside class="recovery-tracker" aria-live="polite" aria-label="Anomaly recovery progress">
+    <span class="recovery-tracker__label">ANOMALIES RECOVERED</span>
+    <strong class="recovery-tracker__count">0 / 15</strong>
+    <span class="recovery-tracker__bar" aria-hidden="true"><span></span></span>
+  </aside>
+
+  <section id="after-hours" class="container" aria-label="Interloper Mall after-hours films">
+    <div class="film-counter"><span>AERIS MANDRAKE &nbsp; / &nbsp; INTERACTIVE FILMS</span><a href="interloper/#after-hours">INTERLOPER MALL ↗</a></div>
+    <div class="passes">
+      <a class="pass" href="100%20Mirrors/" data-anomaly-id="100-mirrors">
+        <span class="pass-copy"><span>P3 &nbsp; / &nbsp; 12:86 AM <span class="punch"></span></span>
+          <strong>100 MIRRORS</strong><span>PLEASE CONTINUE TO YOUR VEHICLE</span></span>
+        <span class="stub"><span>ADMIT ONE • 03:14</span><b>START RIDE ↗</b></span>
+      </a>
+      <a class="pass hiro" href="super-hiro/" data-anomaly-id="super-hiro">
+        <span class="pass-copy"><span>HIRO’S &nbsp; / &nbsp; DEC 24, 1997 <span class="punch"></span></span>
+          <strong>SUPER HIRO</strong><span>WE STAY OPEN UNTIL THE LAST CAR LEAVES</span></span>
+        <span class="stub"><span>ADMIT ONE • 03:56</span><b>ENTER HIRO’S ↗</b></span>
+      </a>
+    </div>
+  </section>
+
+  <section id="home" class="hero hero-record-room">
+    <div class="container">
+      <a class="record-room-poster" href="records/" aria-label="Enter the Record Room. OH1GOD. New Single Out Now!">
+        <span class="record-room-poster__eyebrow">SODALITE RECORDS / ARCHIVE ACCESS GRANTED</span>
+        <span class="record-room-poster__headline">THE RECORD<br>ROOM <em>IS OPEN.</em></span>
+        <span class="record-room-poster__release">OH1GOD / New Single Out Now!</span>
+        <span class="record-room-poster__art" aria-hidden="true">
+          <img src="assets/if-bedroom-cover-home.webp" alt="" fetchpriority="low" decoding="async">
+          <img src="records/assets/oh1god-single.png" alt="" fetchpriority="high">
+          <img src="assets/too-much-home.webp" alt="" fetchpriority="low" decoding="async">
+        </span>
+        <span class="record-room-poster__foot">TWENTY YEARS OF RECORDINGS. SEVERAL QUESTIONABLE DECISIONS. <strong>ENTER THE ROOM ↗</strong></span>
+      </a>
+      <div class="streaming-links" aria-label="Aeris Mandrake streaming platforms">
+        <a href="https://open.spotify.com/artist/5r0SY4RXPBuZCKy9KeLPWX?si=5i05-PvRR9WV-k6XnKUybA" target="_blank" rel="noopener">[ SPOTIFY ]</a>
+        <a href="https://music.apple.com/us/artist/aeris-mandrake/1868842771" target="_blank" rel="noopener">[ APPLE MUSIC ]</a>
+        <a href="https://music.amazon.com/artists/B0GGLXBDR2/aeris-mandrake" target="_blank" rel="noopener">[ AMAZON MUSIC ]</a>
+        <a href="https://link.deezer.com/s/33Dvw76DlE4sH9F2tMfQA" target="_blank" rel="noopener">[ DEEZER ]</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="marquee">
+    <marquee>THE RECORD ROOM IS OPEN ✦ OH1GOD / OUT NOW ✦ OLD SONGS, NEW GHOSTS ✦ EVERYTHING REMEMBERS ITSELF ✦ </marquee>
+  </div>
+
+  <main class="container">
+    <section class="panel" aria-labelledby="interloper-title">
+      <h2 id="interloper-title">INTERLOPER</h2>
+      <a class="cta" href="interloper/">ENTER THE MALL ↗</a>
+    </section>
+
+    <section id="stream" class="panel oh1god-announcement">
+      <p class="oh1god-kicker">NEW TRANSMISSION / 11.06.26</p>
+      <h2>OH1GOD</h2>
+      <div class="oh1god-feature">
+        <a class="oh1god-art" href="records/#release=oh1god" aria-label="View OH1GOD in the Record Room">
+          <img src="records/assets/oh1god-single.png" alt="OH1GOD single cover by Aeris Mandrake" loading="lazy" width="480" height="480" decoding="async">
+        </a>
+        <div class="oh1god-copy">
+          <p class="oh1god-release"><strong>OUT NOW</strong></p>
+          <p class="copy"><strong>“OH. ONE. GOD.”</strong> Three separate hits, like somebody trying to force the words out while the car’s doing something it shouldn’t.</p>
+          <p class="copy">The song got better once I stopped trying to make every line the line and paid more attention to the couple in the quieter moments—old CDs, the passenger seat, the ordinary habits that make two people feel real together. I liked them more once they had a life outside the danger. It made the night harder to sabotage.</p>
+          <p class="copy">With the recording, I wanted the chorus to hit hard enough that you’d feel it coming back, but leave enough space around the quieter parts that you’d miss them when they were gone. My favorite part is the ending: the engine still running, other cars passing, nowhere urgent to be. For once, they get a minute.</p>
+          <a class="cta" href="https://ko-fi.com/post/OH1GOD-X1V029NU2O">LISTEN TO OH1GOD ↗</a>
+          <a class="oh1god-secondary" href="https://ko-fi.com/s/8d25fae79e">BUY / DOWNLOAD ON KO-FI ↗</a>
+          <a class="oh1god-secondary" href="records/#release=oh1god">ENTER THE OH1GOD FILE ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="prophecy" class="panel">
+      <h2>MEET AERIS</h2>
+
+      <div class="aeris-intro">
+        <div class="imgbox aeris-featured">
+          <img src="assets/aeris-close-portrait-home.webp" alt="Close portrait of Aeris Mandrake" loading="lazy" width="1024" height="1024" decoding="async">
+          <div class="caption">SUBJECT FILE // AERIS MANDRAKE</div>
+        </div>
+
+        <div class="aeris-copy">
+          <p class="copy">
+            Aeris Mandrake is a singer-songwriter working somewhere between dream pop, indie rock, and liminal alternative.
+          </p>
+
+          <p class="copy">
+            Her songs move through damaged electronics, distorted guitars, dead malls, unreliable memories, and all the
+            embarrassing ways people manage to hurt each other.
+          </p>
+
+          <p class="copy">
+            Producer Gordon Vanguard first encountered her work through a collection of unfinished demos and unidentified
+            audio files. What began as an attempt to reconstruct the recordings became <em>Dashing Young Man</em>, her
+            debut album.
+          </p>
+
+          <p class="copy">
+            Aeris remains difficult to contact directly.
+          </p>
+        </div>
+      </div>
+
+      <div class="grid aeris-gallery">
+        <div class="imgbox">
+          <img src="assets/aeris-black-coat-home.webp" alt="Aeris Mandrake in a long black coat" loading="lazy" width="800" height="799" decoding="async">
+          <div class="caption">WARDROBE TEST // NO COMMENT</div>
+        </div>
+
+        <div class="imgbox">
+          <img src="assets/aeris-mushroom-field-home.webp" alt="Aeris Mandrake in a mushroom field" loading="lazy" width="776" height="800" decoding="async">
+          <div class="caption">FOREST FILE // LOCATION UNCONFIRMED</div>
+        </div>
+
+        <div class="imgbox">
+          <img src="assets/if-room-variant-home.webp" alt="Aeris Mandrake in a bedroom overtaken by a forest" loading="lazy" width="800" height="800" decoding="async">
+          <div class="caption">ROOM FILE // THE WALLS MOVED AGAIN</div>
+        </div>
+
+        <div class="imgbox">
+          <img src="assets/neon-forest-aeris-home.webp" alt="Aeris Mandrake standing in a neon forest" loading="lazy" width="800" height="800" decoding="async">
+          <div class="caption">NIGHT FILE // SIGNAL STILL ACTIVE</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="anomalies" class="panel anomalies-panel">
+      <h2>ANOMALIES</h2>
+
+      <p class="copy anomaly-intro">
+        The following records have demonstrated persistence outside their original source material.
+        Classification remains incomplete.
+      </p>
+
+      <div class="anomaly-grid">
+        <a class="anomaly-card anomaly-mirrors" href="100%20Mirrors/" data-anomaly-id="100-mirrors">
+          <div class="anomaly-image">
+            <img src="100%20Mirrors/38.webp" alt="Pink neon reflected in an empty mall corridor" loading="lazy" decoding="async">
+          </div>
+          <div class="anomaly-record">
+            <span class="anomaly-type">INTERACTIVE MUSIC VIDEO // P3</span>
+            <h3>100 MIRRORS</h3>
+            <p>Drag to look around. The car knows where it’s going.</p>
+            <span class="anomaly-open">START RIDE →</span>
+          </div>
+        </a>
+        <a class="anomaly-card anomaly-hiro" href="super-hiro/" data-anomaly-id="super-hiro">
+          <div class="anomaly-image">
+            <img src="super-hiro/atrium.webp" alt="The clock over Hiro’s Christmas atrium" loading="lazy" decoding="async">
+          </div>
+          <div class="anomaly-record">
+            <span class="anomaly-type">INTERACTIVE MUSIC VIDEO // HIRO’S</span>
+            <h3>SUPER HIRO</h3>
+            <p>One car left in the lot. Pip has counted it eleven times.</p>
+            <span class="anomaly-open">ENTER HIRO’S →</span>
+          </div>
+        </a>
+
+        <a class="anomaly-card anomaly-concourse" href="interloper/concourse.html" data-anomaly-id="the-concourse">
+          <div class="anomaly-image">
+            <img src="interloper/atrium.webp" alt="An empty mall atrium with a running fountain" loading="lazy" width="491" height="662" decoding="async">
+          </div>
+          <div class="anomaly-record">
+            <span class="anomaly-type">ENTITY FILE // VISITOR RETAINED</span>
+            <h3>THE CONCOURSE</h3>
+            <p>One storefront still has a record of your visit.</p>
+            <span class="anomaly-open">OPEN FILE →</span>
+          </div>
+        </a>
+
+        <a class="anomaly-card anomaly-apothecary anomaly-apothecary--featured" href="apothecary/" data-anomaly-id="gordon-apothecary">
+          <div class="anomaly-image" style="background:#25392e;display:grid;place-items:center;min-height:220px;color:#e9ddbd;text-align:center;font-family:Georgia,serif">
+            <span style="font-size:clamp(27px,4vw,44px);line-height:1.1">✣<br>APOTHECARY<br><small style="font-size:12px;letter-spacing:.2em">FORMULARY NO. 026</small></span>
+          </div>
+          <div class="anomaly-record">
+            <span class="anomaly-type">NEWLY RECOVERED // PHARMACEUTICAL ARCHIVE</span>
+            <h3>Apothecary</h3>
+            <p>Twenty-six preparations. Consultations available. Credentials missing.</p>
+            <span class="anomaly-open">REQUEST A FORMULA →</span>
+          </div>
+        </a>
+
+        <a class="anomaly-card anomaly-if-game" href="archive/if-game/" data-anomaly-id="if-game">
+          <div class="anomaly-image">
+            <img src="assets/pink-arcade-home.webp" alt="" loading="lazy" width="800" height="800" decoding="async">
+          </div>
+          <div class="anomaly-record">
+            <span class="anomaly-type">ARCHIVE NODE // CONNECTION UNSTABLE</span>
+            <h3>IF-06162004</h3>
+            <p>A text adventure through a mall where the fountain runs without water.</p>
+            <span class="anomaly-open">PLAY GAME →</span>
+          </div>
+        </a>
+
+        <a class="anomaly-card anomaly-unassigned" href="unassigned/" data-anomaly-id="unassigned">
+          <div class="anomaly-image">
+            <img src="assets/unassigned-preview.svg" alt="A vacant page with two pointers and a small black circle" loading="lazy" decoding="async">
+          </div>
+          <div class="anomaly-record">
+            <span class="anomaly-type">UNASSIGNED FILE // OCCUPIED</span>
+            <h3>UNASSIGNED SPACE</h3>
+            <p>There should be nothing to maintain here.</p>
+            <span class="anomaly-open">ENTER SPACE →</span>
+          </div>
+        </a>
+
+        <a class="anomaly-card anomaly-vhs" href="vhs-of-the-day/" data-anomaly-id="vhs-of-the-day">
+          <div class="anomaly-image">
+            <img src="assets/vhs-of-the-day-preview.svg" alt="A VHS cassette selected as the daily circulation title" loading="lazy" decoding="async">
+          </div>
+          <div class="anomaly-record">
+            <span class="anomaly-type">CIRCULATION FILE // DAILY</span>
+            <h3>VHS OF THE DAY</h3>
+            <p>One cassette selected automatically from the Archive.</p>
+            <span class="anomaly-open">CHECK TODAY'S TAPE →</span>
+          </div>
+        </a>
+
+        <a class="anomaly-card anomaly-office" href="office-across-the-street/" data-anomaly-id="office-across-the-street">
+          <div class="anomaly-image">
+            <img src="office-across-the-street/office-east.webp" alt="An empty fluorescent office viewed through a window at night" loading="lazy" width="1672" height="941" decoding="async">
+          </div>
+          <div class="anomaly-record">
+            <span class="anomaly-type">SURVEILLANCE FILE // CAM 04</span>
+            <h3>THE OFFICE ACROSS THE STREET</h3>
+            <p>No activity has been reported.</p>
+            <span class="anomaly-open">OBSERVE LIVE FEED →</span>
+          </div>
+        </a>
+
+        <a class="anomaly-card anomaly-butterscotch" href="butterscotch/" data-anomaly-id="butterscotch">
+          <div class="anomaly-image">
+            <img src="butterscotch/images/01-entry.webp" alt="Two arcade cabinets in the restored Butterscotch entrance gallery" loading="lazy" width="1024" height="1024" decoding="async">
+          </div>
+          <div class="anomaly-record">
+            <span class="anomaly-type">MUNICIPAL FILE // BM-63-1014</span>
+            <h3>BUTTERSCOTCH</h3>
+            <p>An approved civic archive that does not agree with its own records.</p>
+            <span class="anomaly-open">BEGIN APPROVED TOUR →</span>
+          </div>
+        </a>
+
+        <a class="anomaly-card anomaly-aeris" href="archive/if-06162004.html" data-anomaly-id="aeris-mandrake">
+          <div class="anomaly-image">
+            <img src="assets/mandrake-lowrez-home.webp" alt="Aeris Mandrake" loading="lazy" width="800" height="800" decoding="async">
+          </div>
+          <div class="anomaly-record">
+            <span class="anomaly-type">ENTITY FILE // AM-0616</span>
+            <h3>MANDRAKE (if...)</h3>
+            <p>Recurring subject. Contact remains inconsistent.</p>
+            <span class="anomaly-open">OPEN FILE →</span>
+          </div>
+        </a>
+
+        <a class="anomaly-card anomaly-time" href="archive/12-86.html" data-anomaly-id="12-86-am">
+          <div class="anomaly-image">
+            <img src="assets/12-86-polaroid.jpg" alt="Recovered room photograph marked 12:86 AM" loading="lazy" width="1100" height="825" decoding="async">
+          </div>
+          <div class="anomaly-record">
+            <span class="anomaly-type">TEMPORAL FILE // ORIGIN UNKNOWN</span>
+            <h3>12:86 AM</h3>
+            <p>Recovered cache documenting a time that does not occur.</p>
+            <span class="anomaly-open">OPEN FILE →</span>
+          </div>
+        </a>
+
+        <a class="anomaly-card anomaly-mnemonic" href="owns-your-brain.html" data-anomaly-id="owns-your-brain">
+          <div class="anomaly-image">
+            <img src="assets/owns-your-brain-melting-cd.jpg" alt="A melting CD album held inside a faded, liminal room" loading="lazy" width="1024" height="1024" decoding="async">
+          </div>
+          <div class="anomaly-record">
+            <span class="anomaly-type">MNEMONIC FILE // RECONSTRUCTION ACTIVE</span>
+            <h3>OWNS YOUR BRAIN</h3>
+            <p>Thirteen audio fragments assembling around a shared identity.</p>
+            <span class="anomaly-open">OPEN FILE →</span>
+          </div>
+        </a>
+
+        <a class="anomaly-card anomaly-engine" href="apology-engine/" data-anomaly-id="apology-engine">
+          <div class="anomaly-image">
+            <img src="assets/apology-engine-preview.png" alt="The Apology Engine recovered Mandrake Systems interface" loading="lazy" width="1075" height="997" decoding="async">
+          </div>
+          <div class="anomaly-record">
+            <span class="anomaly-type">DEVICE FILE // OFFENSE PENDING</span>
+            <h3>THE APOLOGY ENGINE</h3>
+            <p>A discontinued linguistic device with one apology still unclaimed.</p>
+            <span class="anomaly-open">BEGIN CALIBRATION →</span>
+          </div>
+        </a>
+
+        <a class="anomaly-card anomaly-holiday-catalog" href="holiday-catalog/" data-anomaly-id="holiday-catalog">
+          <div class="anomaly-image">
+            <img src="holiday-catalog/cd-wallet.webp" alt="" loading="lazy" width="500" height="500" decoding="async">
+          </div>
+          <div class="anomaly-record">
+            <span class="anomaly-type">ENTITY FILE // RETAIL CIRCULAR</span>
+            <h3>THE CHRISTMAS CATALOG</h3>
+            <p>Sodalite Department Store. December 1998.</p>
+            <span class="anomaly-open">OPEN CATALOG →</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>RECOVERED TESTIMONIALS</h2>
+
+      <div class="grid">
+      <div class="grid">
+  <div class="testimonial">
+    "The vocals are artificial. The original recordings were better."<br>
+    <b>— Review</b>
+  </div>
+
+  <div class="testimonial">
+    "I listened to the album while cleaning my garage. I completed the cleaning."<br>
+    <b>— Review</b>
+  </div>
+
+  <div class="testimonial">
+    "The songs are different from the original versions."<br>
+    <b>— Review</b>
+  </div>
+
+  <div class="testimonial">
+    "I do not normally listen to this type of music."<br>
+    <b>— Review</b>
+  </div>
+
+  <div class="testimonial">
+    "The singer is not a real person."<br>
+    <b>— Review</b>
+  </div>
+
+  <div class="testimonial">
+    "I listened to the entire album."<br>
+    <b>— Review</b>
+  </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>LIMINAL IMAGE DIRECTORY</h2>
+
+      <div class="grid">
+        <div class="imgbox">
+          <img src="assets/pink-mall-slide-home.webp" alt="Pink mall slide" loading="lazy" width="800" height="800" decoding="async">
+          <div class="caption">SLIDE FUNCTION UNKNOWN</div>
+        </div>
+
+        <div class="imgbox">
+          <img src="assets/liminal-escalator-home.webp" alt="Liminal escalator" loading="lazy" width="800" height="800" decoding="async">
+          <div class="caption">ESCALATOR TO SOFT FOCUS</div>
+        </div>
+
+        <div class="imgbox">
+          <img src="assets/pink-arcade-home.webp" alt="Pink arcade" loading="lazy" width="800" height="800" decoding="async">
+          <div class="caption">ARCADE, NO PRIZES</div>
+        </div>
+
+        <div class="imgbox">
+          <img src="assets/birch-if-forest-home.webp" alt="Birch forest with IF sign" loading="lazy" width="800" height="800" decoding="async">
+          <div class="caption">BIRCH IF</div>
+        </div>
+
+        <div class="imgbox">
+          <img src="assets/pond-if-forest-home.webp" alt="Pond forest with IF sign" loading="lazy" width="800" height="800" decoding="async">
+          <div class="caption">POND IF</div>
+        </div>
+
+        <div class="imgbox">
+          <img src="assets/bedroom-window-if-home.webp" alt="Bedroom window with IF sign" loading="lazy" width="800" height="800" decoding="async">
+          <div class="caption">WINDOW IF</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="panel">
+      <h2>CONTACT</h2>
+
+      <p class="copy">
+        For transmissions, sightings, recovered tapes, and streaming-platform devotion:
+      </p>
+
+      <a class="cta" href="https://www.instagram.com/sodalite.media?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank">
+        INSTAGRAM
+      </a>
+
+      <a class="cta" href="https://open.spotify.com/artist/5r0SY4RXPBuZCKy9KeLPWX?si=f8eUUk7kTB6h0IeyMSl93w" target="_blank">
+        SPOTIFY ARTIST
+      </a>
+<!-- Refresh homepage deployment -->
+    </section>
+
+  </main>
+
+  <div class="footer">
+    <div class="counter" title="Page visits recorded since this counter was activated">
+      <img src="https://visitor-badge.laobi.icu/badge?page_id=myliminalreality.com.home&amp;left_text=VISITORS%20SINCE%20Y2K&amp;left_color=%23000000&amp;right_color=%23000000&amp;radius=0&amp;height=32" alt="Live visitor count">
+    </div>
+    <p class="under-construction">🚧 UNDER CONSTRUCTION FOREVER 🚧</p>
+  </div>
+
+    <section id="descent" class="descent-panel" aria-label="The Descent, an ongoing archive">
+      <div class="descent-panel__intro">
+        <p class="descent-panel__eyebrow">ADDITIONAL MATERIAL / NO INDEX AVAILABLE</p>
+        <h2>THE DESCENT</h2>
+        <p>The recordings are still here. So are the pictures. They don't always agree about what happened.</p>
+      </div>
+      <div id="descent-feed" aria-live="off"></div>
+      <div id="descent-sentinel" aria-hidden="true"></div>
+      <p id="descent-status" role="status">RETRIEVING ARCHIVE...</p>
+    </section>
+
+  <script src="script.js?v=20261106-home-perf"></script>
+  <script src="records/catalog.js?v=descent-1"></script>
+  <script defer src="descent/descent.js?v=20261116-fx-pacing-80"></script>
+  <script defer src="descent/mirror.js?v=1"></script>
+</body>
+</html>

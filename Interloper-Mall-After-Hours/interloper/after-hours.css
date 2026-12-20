@@ -1,0 +1,22 @@
+@font-face{font-family:MallPass;src:url("../100%20Mirrors/type.ttf");font-display:swap}
+#after-hours{margin:clamp(18px,3vw,36px) auto;scroll-margin-top:74px;text-shadow:none;letter-spacing:normal;text-align:left;color:#ffe9c5;font:700 12px/1.4 'Courier New',monospace}
+#after-hours *{box-sizing:border-box}
+#after-hours .film-counter{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px;background:#151c17;border:1px solid #827863;letter-spacing:.09em}
+#after-hours .film-counter a{color:#ffbc91;text-decoration:underline;text-underline-offset:3px}
+#after-hours .passes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px}
+#after-hours .pass{display:flex;flex-direction:column;isolation:isolate;overflow:hidden;position:relative;min-width:0;text-decoration:none;color:#fff5da;background:#0d1816;border:1px solid var(--stock);--stock:#ffb08f;--title:#ff806e}
+#after-hours .pass.hiro{--stock:#f8dfa1;--title:#ffe6a7}
+#after-hours .pass:before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#04150ff5,#08120f80 53%,#13130d00),linear-gradient(0deg,#091516cf,transparent 56%),url("../100%20Mirrors/42.webp") center 53%/cover}
+#after-hours .pass.hiro:before{background:linear-gradient(90deg,#1d0b22f5,#2b112487 55%,#2b112406),linear-gradient(0deg,#170b1ec9,transparent 58%),url("../super-hiro/atrium.webp") 8% 38%/cover}
+#after-hours .pass-copy{display:grid;flex:1;align-content:space-between;gap:13px;padding:clamp(15px,2.2vw,30px);min-height:172px}
+#after-hours .pass-copy strong{display:block;font:normal clamp(44px,5.4vw,80px)/1 MallPass,Impact,sans-serif;color:var(--title);text-shadow:0 2px 4px #0007}
+#after-hours .stub{display:flex;gap:10px;align-items:center;justify-content:space-between;color:#161b14;background:var(--stock);padding:12px 16px;border-top:2px dashed #382d23}
+#after-hours .stub:before{content:"";width:17%;height:21px;background:repeating-linear-gradient(90deg,currentColor 0 2px,transparent 2px 5px,currentColor 5px 9px,transparent 9px 11px,currentColor 11px 12px,transparent 12px 15px)}
+#after-hours .pass:is(:focus-visible,:hover) .stub{background:#fff7e6}
+#after-hours a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#after-hours .punch{border:1px solid;padding:2px 6px;transform:rotate(-4deg);letter-spacing:.1em}
+#after-hours .punch:empty{display:none}
+#after-hours .pass-copy>span:first-child{display:flex;align-items:center;justify-content:space-between;min-height:24px}
+@media(max-width:760px){#after-hours .passes{grid-template-columns:1fr}#after-hours .pass-copy{gap:8px;min-height:128px}#after-hours .film-counter,#after-hours .stub{font-size:11px;padding:9px 10px}#after-hours .stub:before{width:12%}#after-hours .film-counter a{text-align:right}}
+#after-hours .film-counter a{white-space:nowrap}
+@media(max-width:470px){#after-hours .film-counter{letter-spacing:0;font-size:10px}#after-hours .pass-copy{font-size:11px}#after-hours .stub{font-size:10px}}
