@@ -60,22 +60,9 @@
   <link rel="stylesheet" href="descent/mirror.css?v=1">
 <style>.anomaly-apothecary--featured{outline:2px solid #c9b88d;outline-offset:4px}.anomaly-apothecary--featured .anomaly-record{background:linear-gradient(135deg,#1e3d32,#18251e);color:#f2e7c7}.anomaly-apothecary--featured .anomaly-type{color:#d9b977}.anomaly-apothecary--featured .anomaly-open{color:#e8d6a6}</style>
 <style>
-@font-face{font-family:P3;src:url("100%20Mirrors/type.ttf");font-display:swap}
-a.p3-pass{display:grid;grid-template-columns:1fr auto;align-items:stretch;margin:26px auto 0;color:#fff3d3;background:linear-gradient(90deg,#081612fa 2%,#081612b8 38%,#0816120a 80%),url("100%20Mirrors/42.webp") center 59%/cover;border:1px solid #ef997b;text-align:left;text-shadow:none;text-decoration:none;font:700 13px/1.45 "Courier New",monospace}
-.p3-copy{padding:clamp(16px,3vw,34px)}
-.p3-copy strong{display:block;color:#ff7765;font:normal clamp(48px,8vw,100px)/1 P3,Impact,sans-serif;margin:10px 0}
-.p3-stub{background:#ffdbab;color:#191f1b;display:grid;place-content:center;text-align:center;gap:14px;border-left:2px dashed #241f19;padding:20px 3vw}
-.p3-stub b{font-size:18px}
-.p3-stub:before{content:"";height:30px;background:repeating-linear-gradient(90deg,#191f1b 0 2px,transparent 2px 5px,#191f1b 5px 9px,transparent 9px 10px,#191f1b 10px 11px,transparent 11px 15px)}
-.p3-pass:is(:hover,:focus-visible) .p3-stub{background:#ff806d}
-.anomaly-mirrors{outline:1px solid #ff806d}
-@media(max-width:620px){
- a.p3-pass{grid-template-columns:1fr;background-position:65% 60%}
- .p3-copy{background:#08161265}
- .p3-stub{display:flex;align-items:center;justify-content:space-between;padding:12px 16px;border:0;border-top:2px dashed}
- .p3-stub:before{display:none}
-}
-</style>
+.anomaly-mirrors{outline:1px solid #ff806d}.anomaly-hiro{outline:1px solid #f8dfa1}</style>
+  <link rel="stylesheet" href="interloper/after-hours.css">
+  <script defer src="interloper/after-hours.js"></script>
 </head>
 
 <body>
@@ -242,18 +229,25 @@ a.p3-pass{display:grid;grid-template-columns:1fr auto;align-items:stretch;margin
 
   <aside class="recovery-tracker" aria-live="polite" aria-label="Anomaly recovery progress">
     <span class="recovery-tracker__label">ANOMALIES RECOVERED</span>
-    <strong class="recovery-tracker__count">0 / 14</strong>
+    <strong class="recovery-tracker__count">0 / 15</strong>
     <span class="recovery-tracker__bar" aria-hidden="true"><span></span></span>
   </aside>
 
-  <a class="container p3-pass" href="100%20Mirrors/" data-anomaly-id="100-mirrors">
-    <span class="p3-copy">
-      INTERLOPER MALL &nbsp; / &nbsp; P3 &nbsp; / &nbsp; 12:86 AM
-      <strong>100 MIRRORS</strong>
-      AERIS MANDRAKE &nbsp; / &nbsp; INTERACTIVE MUSIC VIDEO
-    </span>
-    <span class="p3-stub"><span>ADMIT ONE • 03:14</span><b>START RIDE ↗</b></span>
-  </a>
+  <section id="after-hours" class="container" aria-label="Interloper Mall after-hours films">
+    <div class="film-counter"><span>AERIS MANDRAKE &nbsp; / &nbsp; INTERACTIVE FILMS</span><a href="interloper/#after-hours">INTERLOPER MALL ↗</a></div>
+    <div class="passes">
+      <a class="pass" href="100%20Mirrors/" data-anomaly-id="100-mirrors">
+        <span class="pass-copy"><span>P3 &nbsp; / &nbsp; 12:86 AM <span class="punch"></span></span>
+          <strong>100 MIRRORS</strong><span>PLEASE CONTINUE TO YOUR VEHICLE</span></span>
+        <span class="stub"><span>ADMIT ONE • 03:14</span><b>START RIDE ↗</b></span>
+      </a>
+      <a class="pass hiro" href="super-hiro/" data-anomaly-id="super-hiro">
+        <span class="pass-copy"><span>HIRO’S &nbsp; / &nbsp; DEC 24, 1997 <span class="punch"></span></span>
+          <strong>SUPER HIRO</strong><span>WE STAY OPEN UNTIL THE LAST CAR LEAVES</span></span>
+        <span class="stub"><span>ADMIT ONE • 03:56</span><b>ENTER HIRO’S ↗</b></span>
+      </a>
+    </div>
+  </section>
 
   <section id="home" class="hero hero-record-room">
     <div class="container">
@@ -378,6 +372,17 @@ a.p3-pass{display:grid;grid-template-columns:1fr auto;align-items:stretch;margin
             <h3>100 MIRRORS</h3>
             <p>Drag to look around. The car knows where it’s going.</p>
             <span class="anomaly-open">START RIDE →</span>
+          </div>
+        </a>
+        <a class="anomaly-card anomaly-hiro" href="super-hiro/" data-anomaly-id="super-hiro">
+          <div class="anomaly-image">
+            <img src="super-hiro/atrium.webp" alt="The clock over Hiro’s Christmas atrium" loading="lazy" decoding="async">
+          </div>
+          <div class="anomaly-record">
+            <span class="anomaly-type">INTERACTIVE MUSIC VIDEO // HIRO’S</span>
+            <h3>SUPER HIRO</h3>
+            <p>One car left in the lot. Pip has counted it eleven times.</p>
+            <span class="anomaly-open">ENTER HIRO’S →</span>
           </div>
         </a>
 

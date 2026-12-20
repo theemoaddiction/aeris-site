@@ -14,6 +14,8 @@
   <script defer src="https://cloud.umami.is/script.js" data-website-id="b2515cd4-603c-48f1-873d-98b10e5ff5d2"></script>
   <script defer src="../analytics.js"></script>
   <script defer src="mall.js?v=mall-prize"></script>
+<link rel="stylesheet" href="after-hours.css">
+  <script defer src="after-hours.js"></script>
 </head>
 <body>
   <header class="masthead" id="directory">
@@ -36,6 +38,21 @@
         <span>What’s Left <span aria-hidden="true">→</span></span>
       </a>
     </nav>
+    <section id="after-hours" class="container" aria-label="Interloper Mall after-hours films">
+    <div class="film-counter"><span>AFTER HOURS &nbsp; / &nbsp; INTERACTIVE FILMS</span><a href="#floor-plan">FLOOR PLAN →</a></div>
+    <div class="passes">
+      <a class="pass" href="../100%20Mirrors/" data-anomaly-id="100-mirrors">
+        <span class="pass-copy"><span>P3 &nbsp; / &nbsp; 12:86 AM <span class="punch"></span></span>
+          <strong>100 MIRRORS</strong><span>PLEASE CONTINUE TO YOUR VEHICLE</span></span>
+        <span class="stub"><span>ADMIT ONE • 03:14</span><b>START RIDE ↗</b></span>
+      </a>
+      <a class="pass hiro" href="../super-hiro/" data-anomaly-id="super-hiro">
+        <span class="pass-copy"><span>HIRO’S &nbsp; / &nbsp; DEC 24, 1997 <span class="punch"></span></span>
+          <strong>SUPER HIRO</strong><span>WE STAY OPEN UNTIL THE LAST CAR LEAVES</span></span>
+        <span class="stub"><span>ADMIT ONE • 03:56</span><b>ENTER HIRO’S ↗</b></span>
+      </a>
+    </div>
+  </section>
 
     <section class="movement" id="inherited-self" aria-labelledby="inherited-title" tabindex="-1">
       <img src="storefront.webp" width="493" height="662" alt="Three CRTs in a closed storefront, each showing a different angle of Aeris." loading="lazy">
@@ -50,7 +67,7 @@
           <li><a href="../records/#release=oh1god">OH1GOD ↗</a></li>
           <li>Male Gaze</li>
           <li>Real-OK</li>
-          <li>100 Mirrors</li>
+          <li><a href="../100%20Mirrors/" data-anomaly-id="100-mirrors">100 Mirrors ↗</a></li>
         </ol>
         <a class="return" href="#directory">↑ Directory</a>
       </div>
@@ -67,7 +84,7 @@
           <li>1 2 3 4</li>
           <li>Primeate</li>
           <li>All Killa No Thrilla</li>
-          <li>Super Hiro</li>
+          <li><a href="../super-hiro/" data-anomaly-id="super-hiro">Super Hiro ↗</a></li>
         </ol>
         <a class="return" href="#directory">↑ Directory</a>
       </div>
@@ -104,6 +121,7 @@
         <a href="#behind-the-tvs" class="map-room map-behind" hidden>Behind the televisions</a>
       </nav>
       <p id="map-position"></p>
+      <p><a href="#after-hours">After hours · P3 and Hiro’s Department Store →</a></p>
       <p id="map-progress" role="status"></p>
     </section>
 
