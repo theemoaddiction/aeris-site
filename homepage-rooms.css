@@ -1,0 +1,20 @@
+body .mall-entrance{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch;padding:0;overflow:hidden;background:#14231e;border:4px ridge #809c83;text-align:left;color:#e8eab7}
+.mall-entrance>img{width:100%;height:100%;max-height:410px;object-fit:cover;object-position:center 65%}
+.mall-hours{padding:clamp(18px,4vw,46px);font:15px/1.55 'Courier New',monospace}
+.mall-hours h2{font-size:clamp(29px,5vw,60px);color:#fff6bf;overflow-wrap:anywhere}
+.mall-hours>a{display:block;width:fit-content;margin:16px 0;color:#ffdf9d}
+.mall-hours .cta{background:#232a19;border:3px outset #97a784;padding:10px 14px;color:#fff4b7}
+body #prophecy{background:#21122b;border:4px ridge #a079a6;color:#ffe1d2}
+#prophecy .aeris-copy{transform:rotate(-1deg);padding:clamp(15px,3vw,36px);background:#f0dec3;color:#341b37;text-shadow:none;box-shadow:5px 7px #0a0711;font:clamp(16px,2vw,21px)/1.55 Georgia,serif;text-align:left}
+#prophecy .aeris-copy a{color:#5e265b;text-decoration:underline}
+#prophecy .aeris-featured{border:8px solid #e2c9aa;box-shadow:5px 7px #0a0711}
+body .photos-folder{background:#191622;color:#ffdbbf;border:4px ridge #83708d;text-align:left}
+.photos-folder .folder-path{font:12px 'Courier New',monospace;color:#d5b8de;overflow-wrap:anywhere}
+.contact-sheet{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,3vw,32px);padding:14px 4px}
+.contact-sheet figure{margin:0;padding:8px 8px 12px;background:#e7d7bc;color:#382438;text-shadow:none;box-shadow:4px 5px #09070e;transform:rotate(-1.6deg)}
+.contact-sheet figure:nth-child(even){transform:rotate(1.8deg)}
+.contact-sheet img{display:block;width:100%;height:auto;aspect-ratio:1;object-fit:cover}
+.contact-sheet a{display:block}
+.contact-sheet a:is(:hover,:focus-visible){outline:3px solid #ad3766;outline-offset:2px}
+.contact-sheet figcaption{padding-top:8px;font:clamp(11px,1.8vw,14px)/1.35 'Courier New',monospace}
+@media(max-width:620px){body .mall-entrance{grid-template-columns:1fr}.mall-entrance>img{max-height:235px}.contact-sheet{grid-template-columns:repeat(2,minmax(0,1fr))}#prophecy .aeris-copy{transform:none}}
