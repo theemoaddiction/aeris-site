@@ -3,20 +3,36 @@
   const audio = document.querySelector('audio[data-film-audio]');
   const panel = document.querySelector('.film-loading');
   const status = panel.querySelector('[role="status"]');
+  const progress = panel.querySelector('progress');
+  const percent = panel.querySelector('.film-percent');
   const retry = panel.querySelector('button');
   const params = new URLSearchParams(location.search);
   const exportMode = params.get('render') === '1' || params.has('reel');
   if (exportMode) panel.hidden = true;
 
+  let soundtrackProgress = 0, artworkProgress = 0;
   retry.addEventListener('click', () => location.reload());
+
+  function setProgress(value) {
+    const whole = Math.round(value);
+    if (whole === progress.value) return;
+    progress.value = whole;
+    percent.textContent = whole + '%';
+  }
 
   function show(message) {
     if (!exportMode) status.textContent = message;
   }
 
+  function updateDownloads() {
+    setProgress(45 * soundtrackProgress + 35 * artworkProgress);
+  }
+
   function fail(error) {
     console.error(error);
     show('The film could not load.');
+    progress.hidden = true;
+    percent.hidden = true;
     retry.hidden = false;
   }
 
@@ -42,15 +58,36 @@
     });
   }
 
+  async function soundtrackBlob(response) {
+    const length = Number(response.headers.get('Content-Length'));
+    if (!length || !response.body || response.headers.get('Content-Encoding')) return response.blob();
+    const reader = response.body.getReader();
+    const chunks = [];
+    let loaded = 0;
+    try {
+      while (true) {
+        const { value, done } = await reader.read();
+        if (done) break;
+        chunks.push(value);
+        loaded += value.byteLength;
+        soundtrackProgress = Math.min(0.98, loaded / length);
+        updateDownloads();
+      }
+    } finally {
+      reader.releaseLock();
+    }
+    return new Blob(chunks, { type: response.headers.get('Content-Type') || 'audio/mpeg' });
+  }
+
   async function prepareAudio() {
     const track = audio.dataset.filmAudio;
     if (location.protocol !== 'file:' && !exportMode) {
-      // The full local copy makes seeking reliable on hosts that omit byte ranges.
+      // Keep a complete local copy so seeking also works on hosts without byte ranges.
       let objectUrl;
       try {
         const response = await fetch(track, { signal: AbortSignal.timeout(60000) });
         if (!response.ok) throw new Error('Could not download the soundtrack.');
-        objectUrl = URL.createObjectURL(await response.blob());
+        objectUrl = URL.createObjectURL(await soundtrackBlob(response));
         await waitForMetadata(objectUrl);
         return;
       } catch {
@@ -60,27 +97,64 @@
     await waitForMetadata(track);
   }
 
+  function loadArtwork(tasks) {
+    let completed = 0;
+    return Promise.all(tasks.map(async task => {
+      const asset = await task;
+      artworkProgress = ++completed / tasks.length;
+      updateDownloads();
+      return asset;
+    }));
+  }
+
   function waitForFrame(gl) {
     const fence = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
-    if (!fence) return Promise.resolve();
+    if (!fence) return Promise.reject(new Error('Could not submit the opening frame.'));
     gl.flush();
     return new Promise((resolve, reject) => {
-      function poll() {
+      const deadline = performance.now() + 20000;
+      function poll(now) {
         const state = gl.clientWaitSync(fence, 0, 0);
-        if (state === gl.TIMEOUT_EXPIRED) {
+        if (state === gl.TIMEOUT_EXPIRED && now < deadline) {
           requestAnimationFrame(poll);
           return;
         }
         gl.deleteSync(fence);
-        if (state === gl.WAIT_FAILED) reject(new Error('Could not prepare the opening frame.'));
-        else resolve();
+        if (state === gl.WAIT_FAILED || state === gl.TIMEOUT_EXPIRED) {
+          reject(new Error('Could not prepare the opening frame.'));
+        } else resolve();
       }
       requestAnimationFrame(poll);
     });
   }
 
-  const audioReady = prepareAudio();
-  // The player awaits this same promise. Show the error even if its bundle failed to load.
+  async function warmOpening(gl, budget, draw, finalFrame) {
+    show('Preparing the picture…');
+    setProgress(80);
+    // Let the loading message paint before scene construction and shader compilation.
+    await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+    const durations = [];
+    for (let step = 0; step < 6; step++) {
+      const start = performance.now();
+      draw(step);
+      await waitForFrame(gl);
+      if (step >= 3) durations.push(performance.now() - start);
+      setProgress(82 + step * 2);
+    }
+    durations.sort((a, b) => a - b);
+    const median = durations[1];
+    if (median > 34) budget.lower();
+    if (median > 65) budget.lower();
+    setProgress(96);
+    finalFrame();
+    await waitForFrame(gl);
+    setProgress(99);
+  }
+
+  const audioReady = prepareAudio().then(() => {
+    soundtrackProgress = 1;
+    updateDownloads();
+  });
   audioReady.catch(fail);
   addEventListener('error', event => {
     if (event.target.id === 'film-engine' ||
@@ -89,10 +163,13 @@
     }
   }, true);
   window.filmStartup = {
-    audioReady,
-    show,
-    fail,
-    waitForFrame,
-    ready() { panel.hidden = true; }
+    audioReady, loadArtwork, show, fail, warmOpening,
+    async ready() {
+      setProgress(100);
+      show('Ready to play');
+      // Show completion before switching to the play controls.
+      if (!exportMode) await new Promise(resolve => setTimeout(resolve, 180));
+      panel.hidden = true;
+    }
   };
 })();

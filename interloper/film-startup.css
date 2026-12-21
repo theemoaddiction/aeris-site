@@ -22,3 +22,18 @@
   border: 1px solid #d1a56c;
 }
 .hiro-loading > div { text-align: center; }
+.film-meter {
+  display: flex;
+  align-items: center;
+  gap: .75rem;
+  margin-top: .55rem;
+  font-variant-numeric: tabular-nums;
+}
+.film-meter progress {
+  display: block;
+  width: clamp(8rem, 42vw, 18rem);
+  height: .65rem;
+  accent-color: #edbd80;
+}
+.film-meter progress[hidden] { display: none; }
+.film-percent { min-width: 4ch; text-align: right; }
