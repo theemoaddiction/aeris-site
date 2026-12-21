@@ -1,4 +1,5 @@
 <!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Hiro’s • We’ll Wait • Aeris Mandrake</title>
+<link rel="stylesheet" href="../interloper/film-startup.css?v=1">
 <style>body{margin:0;background:#141124;color:ivory;font:11px monospace;letter-spacing:2px}canvas,body:after{position:fixed;inset:0;touch-action:none}body:after{content:'';background:radial-gradient(ellipse,transparent 45%,#10051d38);pointer-events:none}footer,header{position:fixed;z-index:2;left:0;right:0;padding:3vw;display:flex;align-items:center;gap:16px;text-shadow:0 1px 5px black}header{background:linear-gradient(#13082588,transparent)}footer{bottom:0;background:linear-gradient(transparent,#08091eef)}button{color:#291528;background:#fff1d5;border:none;padding:14px;font:inherit;letter-spacing:1px;cursor:pointer}input{flex:1;min-width:30px;accent-color:#fcd3ac}span{margin-left:auto}@media(max-width:580px){body{font-size:9px;letter-spacing:1px}footer{padding-bottom:24px}}header,footer{transition:opacity .4s}body.play header,body.play footer{opacity:0}body.play footer:hover{opacity:1}body.desk footer{opacity:1}button{cursor:pointer}</style>
 <style>
 header,footer{padding:clamp(12px,2.7vw,42px);gap:10px}
@@ -30,6 +31,7 @@ dialog button{padding-inline:4px;min-width:0;font-size:clamp(8px,2vw,11px);lette
 </style>
 <div id="liftPanel" hidden><select id="callCar" aria-label="Lift destination"><option value="0">1 · Fragrance</option><option value="1">2 · Home</option><option value="2">3 · Children</option><option value="3">4 · Electronics</option><option value="4">5 · Seasonal</option></select> <button id="exitCar">STEP OUT</button></div>
 <style>header .mall-exit{color:#fff1d5;text-underline-offset:3px;white-space:nowrap;letter-spacing:1px}body.play header:focus-within{opacity:1}@media(max-width:640px){header{flex-wrap:wrap}header b{order:4;flex-basis:100%}header .mall-exit{margin-right:auto}}</style>
+<div class="film-loading hiro-loading"><div><p role="status">Loading soundtrack and artwork…</p><button type="button" hidden>Retry loading</button></div></div>
 <header><a class="mall-exit" href="../interloper/#after-hours">← MALL</a><b>AERIS MANDRAKE · SUPER HIRO</b><span>DEC 24 &nbsp; 1997</span><button id="stock" aria-pressed="true" title="Switch between tape and clean picture">TAPE</button><button id="guide">CATALOG</button></header>
 <dialog id="catalog"><div style="display:flex;flex-wrap:wrap;background:#20182b"><button style="flex:1" id="holiday">HOLIDAY</button><button style="flex:1" id="gifts">GIFTS</button><button style="flex:1" id="midnight">MIDNIGHT</button><button style="flex:1" id="sitting">STUDIO</button><button style="flex:1" id="lateBook">LATE</button><button style="flex:1" id="records">RECORDS</button></div><div id="prints" title="Select an ad to enlarge"></div><article>
 <small>HIRO’S &nbsp; / &nbsp; HOLIDAY BOOK NO. 43</small>
@@ -45,10 +47,10 @@ dialog button{padding-inline:4px;min-width:0;font-size:clamp(8px,2vw,11px);lette
 body.play footer:has(:focus-visible),body.play footer:has(#bar:active){opacity:1}
 #skipAhead{padding:10px 8px;border:1px solid #ffecca;color:#ffecca;background:#121831b0}
 @media(max-width:760px){#elapsed{order:-2}#bar{flex:1 1 calc(100% - 65px)}#skipAhead{padding:9px 5px}}
-</style><footer><button id="go">ENTER HIRO’S</button><button id="explore">EXPLORE</button>
+</style><footer><button id="go" disabled>ENTER HIRO’S</button><button id="explore" disabled>EXPLORE</button>
 <select hidden id="directory" aria-label="Department"><option value="0">Parking</option><option value="9">Grand Atrium</option><option value="1">Fragrance</option><option value="2">Electronics</option><option value="3">Home</option><option value="4">Service</option><option value="5">Children</option><option value="6">Seasonal</option><option value="10">Records</option><option value="11">Photography</option><option value="12">Toys</option><option value="17">Sleep Trial</option><option value="18">Lost &amp; Found</option><option value="19">Pip Club</option><option value="13">Food Court</option><option value="14">Appliances</option><option value="15">Bridal</option><option value="16">Travel</option><option value="7">Orbit</option><option value="8">After hours</option></select>
 <button class="walk" value="-1" aria-label="Back">↓</button><button class="walk" value="1" aria-label="Forward">↑</button>
-<output id="elapsed" for="bar">0:00</output><input id="bar" type=range min=0 max=235.5 step=.01 value=0 aria-label="Film position"><button id="skipAhead" aria-label="Skip forward ten seconds">+10s</button><button id="bell" hidden>RING</button><label id="tip">DRAG TO LOOK</label></footer>
+<output id="elapsed" for="bar">0:00</output><input id="bar" disabled type=range min=0 max=235.5 step=.01 value=0 aria-label="Film position"><button id="skipAhead" disabled aria-label="Skip forward ten seconds">+10s</button><button id="bell" hidden>RING</button><label id="tip">DRAG TO LOOK</label></footer>
 <script>
 const booklet=document.querySelector('dialog'),ads=document.querySelector('#prints')
 document.querySelector('#guide').onclick=()=>booklet.showModal()
@@ -60,7 +62,7 @@ function page(i){
  const [id,name,n,m]=editions[i]
  ads.title=id==='records'?'Select a Sodalite Media sleeve to enlarge':'Select an ad to enlarge'
  ads.style.aspectRatio=n+'/'+m
- ads.style.background='url(assets/'+name+'.jpg'+(id==='records'?'':'?v=2')+') center / 100% 100% no-repeat'
+ ads.style.background='url(assets/'+name+(['giftbook','midnight','late'].includes(name)?'.webp':'.jpg'+(id==='records'?'':'?v=2'))+') center / 100% 100% no-repeat'
  ads.style.cursor='zoom-in'
  editions.forEach(([button],j)=>{
  const tab=document.getElementById(button)
@@ -78,4 +80,4 @@ ads.onclick=e=>{
  ads.style.aspectRatio='1';ads.style.backgroundSize=n*100+'% '+m*100+'%';ads.style.backgroundPosition=pos;ads.style.cursor='zoom-out'
 }
 </script>
-<script defer src="../interloper/after-hours.js" data-door="super-hiro"></script><audio id="song" preload="auto" data-file="assets/super-hiro.mp3"></audio><script src="../interloper/render-budget.js"></script><script src="store.js?v=adaptive1"></script>
+<script defer src="../interloper/after-hours.js" data-door="super-hiro"></script><audio id="song" preload="auto" data-film-audio="assets/super-hiro.mp3"></audio><script defer src="../interloper/render-budget.js"></script><script defer src="../interloper/film-startup.js?v=1"></script><script defer id="film-engine" src="store.js?v=startup1"></script>
