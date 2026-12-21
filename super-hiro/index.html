@@ -1,5 +1,5 @@
 <!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Hiro’s • We’ll Wait • Aeris Mandrake</title>
-<link rel="stylesheet" href="../interloper/film-startup.css?v=2">
+<link rel="stylesheet" href="../interloper/film-startup.css?v=3">
 <style>body{margin:0;background:#141124;color:ivory;font:11px monospace;letter-spacing:2px}canvas,body:after{position:fixed;inset:0;touch-action:none}body:after{content:'';background:radial-gradient(ellipse,transparent 45%,#10051d38);pointer-events:none}footer,header{position:fixed;z-index:2;left:0;right:0;padding:3vw;display:flex;align-items:center;gap:16px;text-shadow:0 1px 5px black}header{background:linear-gradient(#13082588,transparent)}footer{bottom:0;background:linear-gradient(transparent,#08091eef)}button{color:#291528;background:#fff1d5;border:none;padding:14px;font:inherit;letter-spacing:1px;cursor:pointer}input{flex:1;min-width:30px;accent-color:#fcd3ac}span{margin-left:auto}@media(max-width:580px){body{font-size:9px;letter-spacing:1px}footer{padding-bottom:24px}}header,footer{transition:opacity .4s}body.play header,body.play footer{opacity:0}body.play footer:hover{opacity:1}body.desk footer{opacity:1}button{cursor:pointer}</style>
 <style>
 header,footer{padding:clamp(12px,2.7vw,42px);gap:10px}
@@ -47,7 +47,7 @@ dialog button{padding-inline:4px;min-width:0;font-size:clamp(8px,2vw,11px);lette
 body.play footer:has(:focus-visible),body.play footer:has(#bar:active){opacity:1}
 #skipAhead{padding:10px 8px;border:1px solid #ffecca;color:#ffecca;background:#121831b0}
 @media(max-width:760px){#elapsed{order:-2}#bar{flex:1 1 calc(100% - 65px)}#skipAhead{padding:9px 5px}}
-</style><footer><button id="go" disabled>ENTER HIRO’S</button><button id="explore" disabled>EXPLORE</button>
+</style><footer><output id="film-resolution" class="film-resolution" aria-label="Current render resolution" aria-live="off" title="Current render resolution"></output><button id="go" disabled>ENTER HIRO’S</button><button id="explore" disabled>EXPLORE</button>
 <select hidden id="directory" aria-label="Department"><option value="0">Parking</option><option value="9">Grand Atrium</option><option value="1">Fragrance</option><option value="2">Electronics</option><option value="3">Home</option><option value="4">Service</option><option value="5">Children</option><option value="6">Seasonal</option><option value="10">Records</option><option value="11">Photography</option><option value="12">Toys</option><option value="17">Sleep Trial</option><option value="18">Lost &amp; Found</option><option value="19">Pip Club</option><option value="13">Food Court</option><option value="14">Appliances</option><option value="15">Bridal</option><option value="16">Travel</option><option value="7">Orbit</option><option value="8">After hours</option></select>
 <button class="walk" value="-1" aria-label="Back">↓</button><button class="walk" value="1" aria-label="Forward">↑</button>
 <output id="elapsed" for="bar">0:00</output><input id="bar" disabled type=range min=0 max=235.5 step=.01 value=0 aria-label="Film position"><button id="skipAhead" disabled aria-label="Skip forward ten seconds">+10s</button><button id="bell" hidden>RING</button><label id="tip">DRAG TO LOOK</label></footer>
@@ -80,4 +80,4 @@ ads.onclick=e=>{
  ads.style.aspectRatio='1';ads.style.backgroundSize=n*100+'% '+m*100+'%';ads.style.backgroundPosition=pos;ads.style.cursor='zoom-out'
 }
 </script>
-<script defer src="../interloper/after-hours.js" data-door="super-hiro"></script><audio id="song" preload="auto" data-film-audio="assets/super-hiro.mp3"></audio><script defer src="../interloper/render-budget.js?v=fidelity1"></script><script defer src="../interloper/film-startup.js?v=2"></script><script defer id="film-engine" src="store.js?v=fidelity1"></script>
+<script defer src="../interloper/after-hours.js" data-door="super-hiro"></script><audio id="song" preload="auto" data-film-audio="assets/super-hiro.mp3"></audio><script defer src="../interloper/render-budget.js?v=detail1"></script><script defer src="../interloper/film-startup.js?v=3"></script><script defer id="film-engine" src="store.js?v=detail1"></script>

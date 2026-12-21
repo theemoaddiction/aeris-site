@@ -128,23 +128,30 @@
     });
   }
 
-  async function warmOpening(gl, budget, draw, finalFrame) {
+  async function warmOpening(gl, budget, shots, draw, finalFrame) {
     show('Preparing the picture…');
     setProgress(80);
     // Let the loading message paint before scene construction and shader compilation.
     await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
-    const durations = [];
-    for (let step = 0; step < 6; step++) {
-      const start = performance.now();
-      draw(step);
-      await waitForFrame(gl);
-      if (step >= 3) durations.push(performance.now() - start);
-      setProgress(82 + step * 2);
+    const timings = [];
+    let prepared = 0;
+    const total = shots.reduce((count, frames) => count + frames.length, 0);
+    for (const frames of shots) {
+      const durations = [];
+      for (const [index, time] of frames.entries()) {
+        const start = performance.now();
+        draw(time);
+        await waitForFrame(gl);
+        // The first frame of a shot may compile shaders. Use repeat renders to budget playback.
+        if (index > 0) durations.push(performance.now() - start);
+        setProgress(80 + 15 * ++prepared / total);
+      }
+      durations.sort((a, b) => a - b);
+      timings.push(durations[Math.floor(durations.length / 2)]);
     }
-    durations.sort((a, b) => a - b);
-    const median = durations[1];
-    if (median > 34) budget.lower();
-    if (median > 65) budget.lower();
+    const busiest = Math.max(...timings);
+    if (busiest > 34) budget.lower();
+    if (busiest > 65) budget.lower();
     setProgress(96);
     finalFrame();
     await waitForFrame(gl);

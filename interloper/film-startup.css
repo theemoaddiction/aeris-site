@@ -37,3 +37,15 @@
 }
 .film-meter progress[hidden] { display: none; }
 .film-percent { min-width: 4ch; text-align: right; }
+.film-resolution {
+  position: absolute;
+  right: clamp(10px, 3vw, 42px);
+  bottom: 100%;
+  padding: .18rem .4rem;
+  color: #fff1d5;
+  background: #141121d9;
+  font: 11px/1.35 ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.film-resolution:empty { display: none; }
