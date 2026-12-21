@@ -1,0 +1,24 @@
+.film-loading {
+  color: #fff1d5;
+  font: 13px/1.45 ui-monospace, monospace;
+  letter-spacing: .08em;
+}
+.film-loading[hidden] { display: none; }
+.film-loading p { margin: 0; }
+.film-loading button { margin-top: .8rem; }
+.mirrors-loading { margin-bottom: .75rem; }
+.hiro-loading {
+  position: fixed;
+  z-index: 1;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  background: linear-gradient(#160e26b0, #160e26db), url('../super-hiro/atrium.webp') center / cover;
+}
+.hiro-loading p {
+  padding: .9rem 1.1rem;
+  background: #221629;
+  border: 1px solid #d1a56c;
+}
+.hiro-loading > div { text-align: center; }
