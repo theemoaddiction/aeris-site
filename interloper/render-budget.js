@@ -4,9 +4,16 @@ window.createFilmRenderBudget = function ({ gl, resize }) {
   const renderer = extension && gl.getParameter(extension.UNMASKED_RENDERER_WEBGL);
   const software = /swiftshader|llvmpipe|softpipe|lavapipe|software/i.test(renderer || '');
   const low = new URLSearchParams(location.search).get('graphics') === 'low';
+  const phone = matchMedia('(pointer: coarse)').matches && Math.min(innerWidth, innerHeight) <= 640;
   // Start with room for 1440p. Keep the smaller budgets for weaker GPUs and software WebGL.
   const limits = [3686400, 2073600, 1440000, 960000, 680000, 460000, 300000, 185000];
-  const bestLevel = low ? limits.length - 1 : software ? limits.indexOf(460000) : 0;
+  // Reserve the lowest tiers for software WebGL and the explicit low graphics mode.
+  let lastLevel = limits.length - 1;
+  if (!low && !software) lastLevel = limits.indexOf(phone ? 680000 : 960000);
+  if (!low && software && phone) lastLevel = limits.indexOf(300000);
+  const bestLevel = low ? lastLevel : limits.indexOf(software ? 460000 : phone ? 2073600 : limits[0]);
+  // A steady 30 Hz callback cadence is normal on phones and desktops.
+  const slowFrame = 42;
   let level = bestLevel;
   let previous = 0;
   let cleanTime = 0;
@@ -25,7 +32,7 @@ window.createFilmRenderBudget = function ({ gl, resize }) {
 
   function lower() {
     const ratio = pixelRatio(), currentSamples = samples();
-    while (level + 1 < limits.length) {
+    while (level < lastLevel) {
       level++;
       if (pixelRatio() < ratio || samples() < currentSamples) {
         resize();
@@ -67,10 +74,10 @@ window.createFilmRenderBudget = function ({ gl, resize }) {
         cleanTime = 0;
         return;
       }
-      const late = waitingForGpu || elapsed > 24;
+      const late = waitingForGpu || elapsed > slowFrame;
       debt = Math.max(0, debt + (late ? elapsed : -elapsed * 0.8));
       cleanTime = late ? Math.max(0, cleanTime - elapsed * 6) : cleanTime + elapsed;
-      if (debt > 360 && now - lastChange >= 1200 && level + 1 < limits.length) {
+      if (debt > 360 && now - lastChange >= 1200 && level < lastLevel) {
         lower();
         lastChange = now;
         debt = 0;

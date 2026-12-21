@@ -113,10 +113,11 @@
     gl.flush();
     return new Promise((resolve, reject) => {
       const deadline = performance.now() + 20000;
-      function poll(now) {
+      function poll() {
         const state = gl.clientWaitSync(fence, 0, 0);
-        if (state === gl.TIMEOUT_EXPIRED && now < deadline) {
-          requestAnimationFrame(poll);
+        if (state === gl.TIMEOUT_EXPIRED && performance.now() < deadline) {
+          // Measure frame work without rounding up to a display refresh interval.
+          setTimeout(poll, 4);
           return;
         }
         gl.deleteSync(fence);
@@ -124,7 +125,7 @@
           reject(new Error('Could not prepare the opening frame.'));
         } else resolve();
       }
-      requestAnimationFrame(poll);
+      setTimeout(poll, 0);
     });
   }
 
@@ -139,6 +140,8 @@
     for (const frames of shots) {
       const durations = [];
       for (const [index, time] of frames.entries()) {
+        // Paint the progress bar and yield to the browser outside the timed sample.
+        await new Promise(requestAnimationFrame);
         const start = performance.now();
         draw(time);
         await waitForFrame(gl);
