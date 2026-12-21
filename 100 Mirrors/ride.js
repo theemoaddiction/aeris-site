@@ -3930,7 +3930,7 @@ surfaceP=(modelMatrix*vec4(position,1.)).xyz;`),b.fragmentShader=`varying vec3 s
   vec2 p=st-.5;
   float edge=dot(p,p);
   vec2 uv=.5+p*(.973+.085*edge);
-  float focus=.04+edge*.6;
+  float focus=.015+edge*.25;
   vec3 c=textureLod(image,uv,focus).rgb;
   c.r=textureLod(image,uv+p*.0007,focus).r;
   vec3 nearGlow=textureLod(image,uv,2.9).rgb;
@@ -3945,7 +3945,7 @@ surfaceP=(modelMatrix*vec4(position,1.)).xyz;`),b.fragmentShader=`varying vec3 s
   c+=.04*beat*cloud;
   float grain=fract(52.982*fract(dot(gl_FragCoord.xy+floor(time*24.),vec2(.06711,.005837))));
   gl_FragColor=vec4(c+.014*(grain-.5),1.);
- }`})));let a=new he;return(c,l,h)=>{i.getDrawingBufferSize(a),n.setSize(a.x,a.y),o.time.value=c,o.beat.value=l,o.dim.value=h,i.setRenderTarget(n),i.render(e,t),i.setRenderTarget(null),i.render(s,r)}}var qr=class i extends xe{constructor(e,t={}){super(e),this.isReflector=!0,this.type="Reflector",this.camera=new yt;let n=this,s=t.color!==void 0?new ye(t.color):new ye(8355711),r=t.textureWidth||512,o=t.textureHeight||512,a=t.clipBias||0,c=t.shader||i.ReflectorShader,l=t.multisample!==void 0?t.multisample:4,h=new In,u=new C,f=new C,p=new C,g=new Le,x=new C(0,0,-1),m=new Ke,d=new C,y=new C,v=new Ke,_=new Le,E=this.camera,A=new $t(r,o,{samples:l,type:es}),w=new Et({name:c.name!==void 0?c.name:"unspecified",uniforms:Gl.clone(c.uniforms),fragmentShader:c.fragmentShader,vertexShader:c.vertexShader});w.uniforms.tDiffuse.value=A.texture,w.uniforms.color.value=s,w.uniforms.textureMatrix.value=_,this.material=w,this.onBeforeRender=function(I,b,S){if(f.setFromMatrixPosition(n.matrixWorld),p.setFromMatrixPosition(S.matrixWorld),g.extractRotation(n.matrixWorld),u.set(0,0,1),u.applyMatrix4(g),d.subVectors(f,p),d.dot(u)>0)return;d.reflect(u).negate(),d.add(f),g.extractRotation(S.matrixWorld),x.set(0,0,-1),x.applyMatrix4(g),x.add(p),y.subVectors(f,x),y.reflect(u).negate(),y.add(f),E.position.copy(d),E.up.set(0,1,0),E.up.applyMatrix4(g),E.up.reflect(u),E.lookAt(y),E.far=S.far,E.updateMatrixWorld(),E.projectionMatrix.copy(S.projectionMatrix),_.set(.5,0,0,.5,0,.5,0,.5,0,0,.5,.5,0,0,0,1),_.multiply(E.projectionMatrix),_.multiply(E.matrixWorldInverse),_.multiply(n.matrixWorld),h.setFromNormalAndCoplanarPoint(u,f),h.applyMatrix4(E.matrixWorldInverse),m.set(h.normal.x,h.normal.y,h.normal.z,h.constant);let P=E.projectionMatrix;v.x=(Math.sign(m.x)+P.elements[8])/P.elements[0],v.y=(Math.sign(m.y)+P.elements[9])/P.elements[5],v.z=-1,v.w=(1+P.elements[10])/P.elements[14],m.multiplyScalar(2/m.dot(v)),P.elements[2]=m.x,P.elements[6]=m.y,P.elements[10]=m.z+1-a,P.elements[14]=m.w,n.visible=!1;let z=I.getRenderTarget(),D=I.xr.enabled,V=I.shadowMap.autoUpdate;I.xr.enabled=!1,I.shadowMap.autoUpdate=!1,I.setRenderTarget(A),I.state.buffers.depth.setMask(!0),I.autoClear===!1&&I.clear(),I.render(b,E),I.xr.enabled=D,I.shadowMap.autoUpdate=V,I.setRenderTarget(z);let K=S.viewport;K!==void 0&&I.state.viewport(K),n.visible=!0},this.getRenderTarget=function(){return A},this.dispose=function(){A.dispose(),n.material.dispose()}}};qr.ReflectorShader={name:"ReflectorShader",uniforms:{color:{value:null},tDiffuse:{value:null},textureMatrix:{value:null}},vertexShader:`
+ }`})));let a=new he;return(c,l,h)=>{i.getDrawingBufferSize(a),filmBudget.reportSize(a.x,a.y),n.setSize(a.x,a.y),o.time.value=c,o.beat.value=l,o.dim.value=h,i.setRenderTarget(n),i.render(e,t),i.setRenderTarget(null),i.render(s,r)}}var qr=class i extends xe{constructor(e,t={}){super(e),this.isReflector=!0,this.type="Reflector",this.camera=new yt;let n=this,s=t.color!==void 0?new ye(t.color):new ye(8355711),r=t.textureWidth||512,o=t.textureHeight||512,a=t.clipBias||0,c=t.shader||i.ReflectorShader,l=t.multisample!==void 0?t.multisample:4,h=new In,u=new C,f=new C,p=new C,g=new Le,x=new C(0,0,-1),m=new Ke,d=new C,y=new C,v=new Ke,_=new Le,E=this.camera,A=new $t(r,o,{samples:l,type:es}),w=new Et({name:c.name!==void 0?c.name:"unspecified",uniforms:Gl.clone(c.uniforms),fragmentShader:c.fragmentShader,vertexShader:c.vertexShader});w.uniforms.tDiffuse.value=A.texture,w.uniforms.color.value=s,w.uniforms.textureMatrix.value=_,this.material=w,this.onBeforeRender=function(I,b,S){if(f.setFromMatrixPosition(n.matrixWorld),p.setFromMatrixPosition(S.matrixWorld),g.extractRotation(n.matrixWorld),u.set(0,0,1),u.applyMatrix4(g),d.subVectors(f,p),d.dot(u)>0)return;d.reflect(u).negate(),d.add(f),g.extractRotation(S.matrixWorld),x.set(0,0,-1),x.applyMatrix4(g),x.add(p),y.subVectors(f,x),y.reflect(u).negate(),y.add(f),E.position.copy(d),E.up.set(0,1,0),E.up.applyMatrix4(g),E.up.reflect(u),E.lookAt(y),E.far=S.far,E.updateMatrixWorld(),E.projectionMatrix.copy(S.projectionMatrix),_.set(.5,0,0,.5,0,.5,0,.5,0,0,.5,.5,0,0,0,1),_.multiply(E.projectionMatrix),_.multiply(E.matrixWorldInverse),_.multiply(n.matrixWorld),h.setFromNormalAndCoplanarPoint(u,f),h.applyMatrix4(E.matrixWorldInverse),m.set(h.normal.x,h.normal.y,h.normal.z,h.constant);let P=E.projectionMatrix;v.x=(Math.sign(m.x)+P.elements[8])/P.elements[0],v.y=(Math.sign(m.y)+P.elements[9])/P.elements[5],v.z=-1,v.w=(1+P.elements[10])/P.elements[14],m.multiplyScalar(2/m.dot(v)),P.elements[2]=m.x,P.elements[6]=m.y,P.elements[10]=m.z+1-a,P.elements[14]=m.w,n.visible=!1;let z=I.getRenderTarget(),D=I.xr.enabled,V=I.shadowMap.autoUpdate;I.xr.enabled=!1,I.shadowMap.autoUpdate=!1,I.setRenderTarget(A),I.state.buffers.depth.setMask(!0),I.autoClear===!1&&I.clear(),I.render(b,E),I.xr.enabled=D,I.shadowMap.autoUpdate=V,I.setRenderTarget(z);let K=S.viewport;K!==void 0&&I.state.viewport(K),n.visible=!0},this.getRenderTarget=function(){return A},this.dispose=function(){A.dispose(),n.material.dispose()}}};qr.ReflectorShader={name:"ReflectorShader",uniforms:{color:{value:null},tDiffuse:{value:null},textureMatrix:{value:null}},vertexShader:`
 		uniform mat4 textureMatrix;
 		varying vec4 vUv;
 
@@ -4094,7 +4094,10 @@ async function prepareRide() {
   Kr.anisotropy = 8;
   Ra = ridePhotos;
   lr = portraits;
-  for (const photo of Ra) photo.colorSpace = je;
+  for (const photo of Ra) {
+    photo.colorSpace = je;
+    photo.anisotropy = Math.min(8, zi.capabilities.getMaxAnisotropy());
+  }
   B_();
   bd = W_();
   Bh = P_(kiosk);
@@ -4109,8 +4112,14 @@ async function prepareRide() {
     window.drawReel = time => { Td = time; Jr(1e5 + time * 1e3); };
   } else {
     // Warm the actual starting view, including the dashboard, with the music paused.
-    await window.filmStartup.warmOpening(hi, filmBudget, step => {
-      Td = Ia + (step < 2 ? step * .1 : .5 + step * .1);
+    const shots = [
+      [Ia, Ia + .1, Ia + .2, Ia + .3],
+      [12, 12.1, 12.2, 12.3],
+      [71, 71.1, 71.2, 71.3],
+      [82, 82.1, 82.2, 82.3]
+    ];
+    await window.filmStartup.warmOpening(hi, filmBudget, shots, time => {
+      Td = time;
       Yt = true;
       Jr(performance.now());
     }, () => {

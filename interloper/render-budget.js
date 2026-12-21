@@ -6,8 +6,12 @@ window.createFilmRenderBudget = function ({ gl, resize }) {
   const low = new URLSearchParams(location.search).get('graphics') === 'low';
   // Start with room for 1440p. Keep the smaller budgets for weaker GPUs and software WebGL.
   const limits = [3686400, 2073600, 1440000, 960000, 680000, 460000, 300000, 185000];
-  let level = low ? limits.length - 1 : software ? limits.indexOf(460000) : 0;
+  const bestLevel = low ? limits.length - 1 : software ? limits.indexOf(460000) : 0;
+  let level = bestLevel;
   let previous = 0;
+  let cleanTime = 0;
+  let reportedSize = '';
+  const readout = document.getElementById('film-resolution');
   let debt = 0;
   let lastChange = -Infinity;
 
@@ -31,7 +35,27 @@ window.createFilmRenderBudget = function ({ gl, resize }) {
     return false;
   }
 
+  function recover() {
+    const ratio = pixelRatio(), currentSamples = samples();
+    while (level > bestLevel) {
+      level--;
+      if (pixelRatio() > ratio || samples() > currentSamples) {
+        resize();
+        return true;
+      }
+    }
+    return false;
+  }
+
   return {
+    reportSize(width, height) {
+      if (!readout) return;
+      const label = width + ' × ' + height;
+      if (label !== reportedSize) {
+        reportedSize = label;
+        readout.textContent = label;
+      }
+    },
     pixelRatio,
     samples,
     lower,
@@ -40,18 +64,27 @@ window.createFilmRenderBudget = function ({ gl, resize }) {
       previous = now;
       if (elapsed <= 0 || elapsed > 250) {
         debt = 0;
+        cleanTime = 0;
         return;
       }
-      debt = Math.max(0, debt + (waitingForGpu || elapsed > 24 ? elapsed : -elapsed * 0.8));
-      if (debt > 190 && now - lastChange >= 700 && level + 1 < limits.length) {
+      const late = waitingForGpu || elapsed > 24;
+      debt = Math.max(0, debt + (late ? elapsed : -elapsed * 0.8));
+      cleanTime = late ? Math.max(0, cleanTime - elapsed * 6) : cleanTime + elapsed;
+      if (debt > 360 && now - lastChange >= 1200 && level + 1 < limits.length) {
         lower();
         lastChange = now;
         debt = 0;
+        cleanTime = 0;
+      } else if (cleanTime > 10000 && level > bestLevel && now - lastChange > 10000) {
+        recover();
+        lastChange = now;
+        cleanTime = 0;
       }
     },
     resetTiming() {
       previous = 0;
       debt = 0;
+      cleanTime = 0;
     }
   };
 };
