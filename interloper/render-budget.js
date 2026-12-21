@@ -7,11 +7,13 @@ window.createFilmRenderBudget = function ({ gl, resize }) {
   const phone = matchMedia('(pointer: coarse)').matches && Math.min(innerWidth, innerHeight) <= 640;
   // Start with room for 1440p. Keep the smaller budgets for weaker GPUs and software WebGL.
   const limits = [3686400, 2073600, 1440000, 960000, 680000, 460000, 300000, 185000];
-  // A hardware-rendered phone should never spend the film at the emergency desktop resolution.
-  const lastLevel = phone && !low ? limits.indexOf(software ? 300000 : 680000) : limits.length - 1;
+  // Reserve the lowest tiers for software WebGL and the explicit low graphics mode.
+  let lastLevel = limits.length - 1;
+  if (!low && !software) lastLevel = limits.indexOf(phone ? 680000 : 960000);
+  if (!low && software && phone) lastLevel = limits.indexOf(300000);
   const bestLevel = low ? lastLevel : limits.indexOf(software ? 460000 : phone ? 2073600 : limits[0]);
-  // A steady 30 Hz callback cadence is normal on some phones, including in low-power mode.
-  const slowFrame = phone ? 42 : 24;
+  // A steady 30 Hz callback cadence is normal on phones and desktops.
+  const slowFrame = 42;
   let level = bestLevel;
   let previous = 0;
   let cleanTime = 0;
