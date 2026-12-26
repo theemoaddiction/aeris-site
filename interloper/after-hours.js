@@ -1,6 +1,6 @@
 // An admission means the visitor entered a film. Completion and puzzle state are separate.
 (()=>{
- const doors=['100-mirrors','super-hiro']
+ const doors=['100-mirrors','super-hiro','primeate']
  const key=id=>'interloper.admission.v1.'+id
  const here=document.currentScript.dataset.door
  function render(){

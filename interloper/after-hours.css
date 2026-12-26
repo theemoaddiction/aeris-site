@@ -20,3 +20,7 @@
 @media(max-width:760px){#after-hours .passes{grid-template-columns:1fr}#after-hours .pass-copy{gap:8px;min-height:128px}#after-hours .film-counter,#after-hours .stub{font-size:11px;padding:9px 10px}#after-hours .stub:before{width:12%}#after-hours .film-counter a{text-align:right}}
 #after-hours .film-counter a{white-space:nowrap}
 @media(max-width:470px){#after-hours .film-counter{letter-spacing:0;font-size:10px}#after-hours .pass-copy{font-size:11px}#after-hours .stub{font-size:10px}}
+
+#after-hours .pass.primeate{grid-column:1/-1;--stock:#88dace;--title:#baffef}
+#after-hours .pass.primeate:before{background:linear-gradient(90deg,#0a1820 15%,#0b17208a 44%,transparent 72%),url("../primeate/exhibit.webp") right 42%/65% auto no-repeat}
+@media(max-width:760px){#after-hours .pass.primeate:before{background-size:cover;background-position:center 40%}}
