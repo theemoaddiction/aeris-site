@@ -1,14 +1,12 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="referrer" content="no-referrer"><title>Gordon &amp; Leslie’s Christmas Special</title><style>body{background:radial-gradient(ellipse,#184b38,#081b16);color:#fff2cc;min-height:95svh;display:grid;place-items:center;text-align:center;font:18px Georgia;margin:0}main{padding:2rem}h1{font-weight:400;font-style:italic;font-size:clamp(38px,8vw,84px);margin:20px 0}progress{accent-color:#e2b554;width:80%}p{line-height:1.5}</style></head><body><main>✦　 2 0 2 6 　✦<h1>Merry Christmas!</h1><progress aria-label="Loading" value="0" max="17"></progress><p role="status">Opening your card…</p></main>
 <script type="module">
-const code=location.hash.slice(1),note=document.querySelector('p'),meter=document.querySelector('progress');
-if(!/^[A-Za-z0-9_-]{43}$/.test(code)){meter.hidden=true;note.textContent="Please open the full link Gordon and Leslie shared with you, including the part after #."}
-else try{
-const key=await crypto.subtle.importKey('raw',Uint8Array.from(atob(code.replaceAll('-','+').replaceAll('_','/')+'='),x=>x.charCodeAt(0)),'AES-GCM',false,['decrypt']);
+const note=document.querySelector('p'),meter=document.querySelector('progress');
+if(location.hash||location.search)history.replaceState(null,'',location.pathname);
+try{
 let parts=[];
 for(let i=0;i<17;i+=5)parts.push(...await Promise.all(Array.from({length:Math.min(5,17-i)},async(_,j)=>{
-let res=await fetch(String(i+j).padStart(2,'0')+'.bin');if(!res.ok)throw Error();let bytes=await res.arrayBuffer();meter.value++;return bytes})));
-let data=new Uint8Array(await new Blob(parts).arrayBuffer());
-const html=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:data.slice(0,12)},key,data.subarray(12)));
+let res=await fetch('card-'+String(i+j).padStart(2,'0')+'.bin');if(!res.ok)throw Error();let bytes=await res.arrayBuffer();meter.value++;return bytes})));
+const html=await new Blob(parts).text();
 document.open();document.write(html);document.close()
-}catch{meter.hidden=true;note.textContent="We couldn’t open your card. Check the full link and refresh to try again."}
+}catch{meter.hidden=true;note.textContent="We couldn’t open the card. Please refresh to try again."}
 </script></body></html>
